@@ -1,0 +1,5 @@
+{
+  "_nota": "Respaldo si la tasa automática falla. Para usarlo, pon la tasa BCV del día en 'tasa' (ej. 245.67) y la fecha en 'fecha' (AAAA-MM-DD). Con null no se muestra precio en Bs.",
+  "tasa": null,
+  "fecha": null
+}
