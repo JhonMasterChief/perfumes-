@@ -10,6 +10,10 @@ PROD_DIR = OUT / "producto"
 PROD_DIR.mkdir(parents=True, exist_ok=True)
 
 WHATSAPP = "584141462030"
+# Dominio público del sitio. Si se compra un dominio propio, cambiar solo esta línea
+# (y las mismas URLs en index.html, sitemap.xml y robots.txt).
+SITE = "https://bakhoor-ruby.vercel.app"
+OG_IMAGE = f"{SITE}/og-image.png"
 
 PRODUCTOS = [
     dict(marca="Afnan", nombre="9pm", tam="3.4oz EDP Hombre", precio=45, apodo="El nocturno intenso",
@@ -112,7 +116,10 @@ HEAD_COMUN = """<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" sizes="32x32" href="{base}favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="{base}apple-touch-icon.png">
-<meta name="theme-color" content="#0B0B0D">"""
+<meta name="theme-color" content="#0B0B0D">
+<!-- Vercel Web Analytics (se activa en Vercel → proyecto bakhoor → Analytics) -->
+<script>window.va = window.va || function () {{ (window.vaq = window.vaq || []).push(arguments); }};</script>
+<script defer src="/_vercel/insights/script.js"></script>"""
 
 HEADER_HTML = """<header>
   <div class="wrap">
@@ -223,6 +230,17 @@ PAGE_TMPL = """<!doctype html>
 <title>{title}</title>
 <meta name="description" content="{description}">
 <link rel="canonical" href="{canonical}">
+<meta property="og:type" content="{og_type}">
+<meta property="og:site_name" content="Bakhoor">
+<meta property="og:locale" content="es_VE">
+<meta property="og:url" content="{canonical}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{description}">
+<meta property="og:image" content="{og_image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{og_image}">
 {extra_head}
 {head_comun}
 <style>{css_comun}{css_extra}</style>
@@ -262,7 +280,8 @@ catalogo_body = f"""<section class="cat-header">
 catalogo_html = PAGE_TMPL.format(
     title="Catálogo completo — Bakhoor Perfumería Árabe",
     description=f"Las {len(PRODUCTOS)} fragancias árabes originales disponibles ahora en Bakhoor: Afnan, Armaf, Lattafa, Rasasi y más. Precios y notas por pieza.",
-    canonical="https://bakhoor.ve/catalogo.html",
+    canonical=f"{SITE}/catalogo.html",
+    og_type="website", og_image=OG_IMAGE,
     extra_head="",
     head_comun=HEAD_COMUN.format(base=""),
     css_comun=CSS_COMUN, css_extra=CATALOGO_CSS,
@@ -327,7 +346,8 @@ for p in PRODUCTOS:
     page = PAGE_TMPL.format(
         title=f"{p['marca']} {p['nombre']} — Bakhoor Perfumería Árabe",
         description=f"{p['marca']} {p['nombre']} ({p['tam']}) — {p['notas']} Disponible por ${p['precio']} en Bakhoor, entregas en Caracas y Punto Fijo.",
-        canonical=f"https://bakhoor.ve/producto/{p['slug']}.html",
+        canonical=f"{SITE}/producto/{p['slug']}.html",
+        og_type="product", og_image=OG_IMAGE,
         extra_head=product_ld,
         head_comun=HEAD_COMUN.format(base="../"),
         css_comun=CSS_COMUN, css_extra=PRODUCTO_CSS,

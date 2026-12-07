@@ -57,7 +57,7 @@
   },
   "seo": {
     "implementado": ["title/meta description por página", "Open Graph tags", "schema.org Store (home) y Product/Offer (producto)", "robots.txt", "sitemap.xml (30 URLs)", "favicon + apple-touch-icon + icon-192"],
-    "pendiente": "canonical y og:image de index.html todavía apuntan al dominio placeholder bakhoor.ve — actualizar si se confirma dominio propio"
+    "pendiente": "canonical, og:image y sitemap apuntan a bakhoor-ruby.vercel.app — si se compra dominio propio, cambiar SITE en scripts/build_productos.py e index.html/sitemap.xml/robots.txt"
   },
   "infraestructura": {
     "repo_github": "https://github.com/JhonMasterChief/perfumes-",
