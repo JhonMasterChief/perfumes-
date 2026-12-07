@@ -16,7 +16,10 @@ PROD_DIR.mkdir(parents=True, exist_ok=True)
 # WhatsApp de ventas confirmado por Willy (06/12/2026, "por ahora").
 WHATSAPP = "584246969440"
 # Formas de pago que se muestran en la web (solo el nombre; los datos de cuenta se dan por WhatsApp).
-PAGOS = ["Pago Móvil", "Zelle", "Binance (USDT)", "Efectivo en dólares"]
+PAGOS = ["Pago Móvil", "Zelle", "Binance (USDT)", "Efectivo en dólares", "Cashea (en cuotas)"]
+
+# Temporada: muestra la franja y la sección de regalos de Navidad. Poner False en enero.
+NAVIDAD = True
 
 
 def lista_pagos():
@@ -133,6 +136,7 @@ ICONOS_CONFIANZA = {
     "sello": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>',
     "camion": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>',
     "chat": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.1L4 20Z"/></svg>',
+    "cuotas": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg>',
     "camara": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
 }
 ICONO_MAS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'
@@ -232,10 +236,12 @@ def header_html(base, wsp_href):
         (f"{base}index.html#como-comprar", "Cómo comprar", ""),
     ]
     sub_html = "".join(f'<a href="{h}"{" class=" + chr(34) + c + chr(34) if c else ""}>{t}</a>' for h, t, c in sub)
-    return f"""<header class="top">
+    franja = (f'<a class="franja" href="{base}index.html#navidad">🎁 <b>Kits de Navidad</b><span class="ext"> listos para regalar</span> · Paga en cuotas con <b>Cashea</b></a>'
+              if NAVIDAD else "")
+    return f"""{franja}<header class="top">
   <div class="top-fila">
     <a class="brand" href="{base}index.html" aria-label="Bakhoor, inicio">
-      <img src="{base}assets/img/logo-76.png" alt="" width="38" height="38">
+      <img src="{base}assets/img/logo-76.png" srcset="{base}assets/img/logo-76.png 1x, {base}assets/img/logo-152.png 2x" alt="" width="40" height="40">
       <span class="marca"><b>BAKHOOR</b><small>Perfumería árabe</small></span>
     </a>
     <div class="entrega-a">{ICONO_PIN}<span>Entregamos en<b>Caracas y Punto Fijo</b></span></div>
@@ -258,8 +264,8 @@ def footer_html(base, wsp_href):
 <footer>
   <div class="wrap cols">
     <div>
-      <a class="brand" href="{base}index.html"><img src="{base}assets/img/logo-76.png" alt="" width="38" height="38"><span class="marca"><b>BAKHOOR</b><small>Perfumería árabe</small></span></a>
-      <p>Fragancias árabes originales, compradas directo al mayorista. Entregas en Caracas y Punto Fijo.</p>
+      <a class="brand" href="{base}index.html"><img src="{base}assets/img/logo-76.png" srcset="{base}assets/img/logo-76.png 1x, {base}assets/img/logo-152.png 2x" alt="" width="40" height="40"><span class="marca"><b>BAKHOOR</b><small>Perfumería árabe</small></span></a>
+      <p>Fragancias árabes originales, compradas directo al mayorista. Entregas en Caracas y Punto Fijo. Desde 2026.</p>
       <a class="btn-wsp" href="{WSP_GENERAL}" target="_blank" rel="noopener">{ICONO_WSP}Escríbenos por WhatsApp</a>
     </div>
     <div><h4>Comprar</h4><ul>
@@ -272,12 +278,12 @@ def footer_html(base, wsp_href):
     <div><h4>Marcas</h4><ul>{marcas}</ul></div>
     <div><h4>Ayuda</h4><ul>
       <li><a href="{base}index.html#como-comprar">Cómo comprar</a></li>
-      <li><a href="{base}index.html#nosotros">Quiénes somos</a></li>
+      <li><a href="{base}index.html#nosotros">Nuestra historia</a></li>
       <li><a href="{base}index.html#entregas">Zonas de entrega</a></li>
       <li><a href="{wsp_href}" target="_blank" rel="noopener">WhatsApp 0424 696 9440</a></li>
     </ul></div>
   </div>
-  <div class="legal">© Bakhoor — Perfumería árabe · Caracas y Punto Fijo. Las imágenes marcadas como “referencial” son fotos oficiales de cada marca; pide la foto real de tu pieza por WhatsApp. Marcas y nombres de producto pertenecen a sus dueños.</div>
+  <div class="legal">© 2026 Bakhoor — Perfumería árabe · Caracas y Punto Fijo. Las imágenes marcadas como “referencial” son fotos oficiales de cada marca; pide la foto real de tu pieza por WhatsApp. Marcas y nombres de producto pertenecen a sus dueños.</div>
 </footer>
 <nav class="barra-inferior" aria-label="Accesos rápidos">
   <a href="{base}index.html">{ICONO_CASA}<span>Inicio</span></a>
@@ -362,6 +368,7 @@ def primeros(cond, n, preferir=()):
 ellos = primeros(lambda p: p["genero"] == "hombre", 4, ("lattafa-asad", "armaf-club-de-nuit-intense-man", "rasasi-hawas", "afnan-9pm"))
 ellas = primeros(lambda p: p["genero"] == "mujer", 4, ("lattafa-yara-set", "afnan-9am", "lattafa-badee-al-oud-noble-blush", "armaf-club-de-nuit-woman"))
 sets = primeros(lambda p: p["es_set"], 4, ("lattafa-yara-set", "armaf-club-de-nuit-intense-set-viaje", "armaf-odyssey-candee-set", "lattafa-badee-al-oud-noble-blush-set"))
+todos_sets = [p for p in PRODUCTOS if p["es_set"]]
 favoritos = [POR_NUM[n] for n in FAVORITOS]
 hasta45 = sorted([p for p in PRODUCTOS if p["precio"] <= 45], key=lambda p: (p["img_marca"] is None and not p["foto"], p["precio"]))
 vitrina = [POR_ID["lattafa-asad"], POR_ID["lattafa-yara-set"], POR_ID["rasasi-hawas"]]
@@ -373,9 +380,9 @@ vitrina_html = "".join(
 
 confianza = [
     ("sello", "100% originales", "Compradas directo a mayoristas en Miami."),
-    ("camion", "Caracas y Punto Fijo", "Entrega coordinada en las dos ciudades."),
     ("camara", "Foto real antes de pagar", "Te mostramos la pieza exacta que recibes."),
-    ("chat", "Atención por WhatsApp", "Te asesoramos según tu estilo y ocasión."),
+    ("cuotas", "Paga en cuotas con Cashea", "O con Pago Móvil, Zelle, Binance o efectivo."),
+    ("camion", "Caracas y Punto Fijo", "Entrega coordinada en las dos ciudades."),
 ]
 confianza_html = "".join(f'<div>{ICONOS_CONFIANZA[i]}<p style="margin:0"><b>{t}</b><span>{d}</span></p></div>' for i, t, d in confianza)
 
@@ -385,7 +392,7 @@ familias_html = "".join(
     for k, (n, d) in FAMILIAS.items())
 
 marcas_html = "".join(
-    f'<a href="catalogo.html?marca={slugify(m)}"><b>{m}</b><span>{sum(1 for p in PRODUCTOS if p["marca"] == m)} fragancias</span></a>'
+    f'<a href="catalogo.html?marca={slugify(m)}"><b>{m}</b><span>{(n := sum(1 for p in PRODUCTOS if p["marca"] == m))} {"fragancia" if n == 1 else "fragancias"}</span></a>'
     for m in MARCAS)
 
 FAQ = [
@@ -401,6 +408,10 @@ FAQ = [
      "Depende de la zona de Caracas o de Punto Fijo donde estés. Al escribirnos te decimos el costo y el día de entrega antes de que confirmes; no hay cargos sorpresa."),
     ("¿Puedo pedir varios perfumes juntos?",
      "Sí. Toca el botón + en cada perfume para sumarlo a tu pedido y envíalo completo en un solo mensaje de WhatsApp, con la lista y el total."),
+    ("¿Puedo pagar con Cashea?",
+     "Sí. Con Cashea pagas una inicial y el resto en cuotas cada 14 días desde la app. Escríbenos por WhatsApp con el perfume que quieres y te explicamos cómo hacer la compra."),
+    ("¿Tienen kits de regalo para Navidad?",
+     "Sí. Armamos kits para él, para ella y en pareja con perfumes del catálogo, y también tenemos sets que ya vienen listos para regalar. Escríbenos con tu presupuesto y te proponemos opciones."),
     ("¿Cuánto dura un perfume árabe?",
      "Depende de la concentración y de tu piel. Los EDP y extrait de casas como Lattafa, Armaf o Rasasi suelen durar una jornada completa; pregúntanos y te orientamos según el uso que le darás."),
     ("¿Me pueden recomendar uno?",
@@ -411,12 +422,24 @@ faq_ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "main
     {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]},
     ensure_ascii=False, indent=1)
 
+navidad_html = f"""
+  <section class="navidad" id="navidad">
+    <div class="navidad-txt">
+      <div class="etiqueta">Temporada de regalos</div>
+      <h2>Regalos de Navidad</h2>
+      <p>Kits para él, para ella y en pareja, listos para regalar. Dinos tu presupuesto y te armamos el tuyo con perfumes del catálogo. También puedes pagarlo en cuotas con Cashea.</p>
+      <a class="btn-wsp btn-grande" href="{wsp_url('Hola Bakhoor, quiero un kit de Navidad. Mi presupuesto es: ')}" target="_blank" rel="noopener">{ICONO_WSP}Quiero un kit de Navidad</a>
+    </div>
+    <div class="navidad-sets">{carrusel(todos_sets, "", "Sets para regalar")}</div>
+  </section>
+""" if NAVIDAD else ""
+
 index_body = f"""<section class="hero">
   <div class="wrap">
     <div>
-      <div class="kicker">Perfumería árabe · Caracas y Punto Fijo</div>
+      <div class="kicker">Perfumería árabe · Desde 2026</div>
       <h1>El lujo de Oriente, <em>original</em> y a un mensaje de distancia</h1>
-      <p class="sub">Lattafa, Armaf, Rasasi, Afnan y más, compradas directo al mayorista. Elige aquí, confirma por WhatsApp y recíbelo en Caracas o Punto Fijo.</p>
+      <p class="sub">Lattafa, Armaf, Rasasi, Afnan y más, compradas directo al mayorista. Elige aquí, confirma por WhatsApp y recíbelo en Caracas o Punto Fijo. Puedes pagar en cuotas con Cashea.</p>
       <div class="acciones">
         <a class="btn-wsp btn-grande" href="{WSP_GENERAL}" target="_blank" rel="noopener">{ICONO_WSP}Escríbenos por WhatsApp</a>
         <a class="btn-sec btn-grande" href="catalogo.html">Ver las {len(PRODUCTOS)} fragancias</a>
@@ -456,7 +479,7 @@ index_body = f"""<section class="hero">
   </div>
 
   <div class="confianza">{confianza_html}</div>
-
+{navidad_html}
   <section class="seccion">
     <div class="seccion-cab"><div><h2>Los favoritos de la casa</h2><p>Las referencias por las que más nos escriben.</p></div><a href="catalogo.html">Ver todo el catálogo →</a></div>
     {carrusel(favoritos, "", "Favoritos de la casa")}
@@ -497,12 +520,17 @@ index_body = f"""<section class="hero">
   </section>
 
   <section class="historia" id="nosotros">
-    <div class="foto"><img src="assets/bakhoor_logo.png" alt="Logo de Bakhoor" width="200" height="200"></div>
+    <div class="foto"><img src="assets/bakhoor_logo.png" alt="Logo de Bakhoor" width="220" height="220"></div>
     <div>
-      <div class="etiqueta">Quiénes somos</div>
-      <h2>Un pedido real de {len(PRODUCTOS)} fragancias, sin intermediarios</h2>
-      <p>Bakhoor nace de un pedido mayorista real: {len(PRODUCTOS)} referencias compradas directo a distribuidores en Miami. Cada botella pasa por nuestras manos antes de llegar a las tuyas, y antes de pagar te enviamos la foto real de tu pieza.</p>
-      <p>Trabajamos con las casas árabes que más se han ganado un lugar fuera de sus fronteras, pensadas para durar una jornada completa de calor caribeño.</p>
+      <div class="etiqueta">Nuestra historia</div>
+      <h2>Empezamos en 2026 con una promesa: perfumes árabes originales, sin dudas</h2>
+      <p>Bakhoor nació en 2026 en Venezuela con una idea sencilla: traer las fragancias árabes que están conquistando el mundo, a buen precio y con la tranquilidad de saber que son originales. Compramos directo a distribuidores mayoristas en Miami, sin intermediarios, y cada botella pasa por nuestras manos antes de llegar a las tuyas.</p>
+      <p>Somos una tienda nueva, y por eso cuidamos cada pedido como si fuera el primero. Te atendemos por WhatsApp de principio a fin y entregamos en Caracas y Punto Fijo.</p>
+      <ul class="compromisos">
+        <li>Originales y sellados de fábrica</li>
+        <li>Foto real de tu pieza antes de pagar</li>
+        <li>Paga como prefieras, también en cuotas con Cashea</li>
+      </ul>
     </div>
   </section>
 </div>
@@ -531,6 +559,8 @@ store_ld = f"""<script type="application/ld+json">
   "image": "{OG_IMAGE}",
   "logo": "{SITE}/assets/bakhoor_logo.png",
   "telephone": "+58 424 696 9440",
+  "foundingDate": "2026",
+  "paymentAccepted": "{', '.join(PAGOS)}",
   "description": "Perfumería árabe: fragancias originales Afnan, Armaf, Lattafa, Rasasi y más, compradas directo a mayoristas.",
   "areaServed": [
     {{ "@type": "City", "name": "Caracas" }},
@@ -657,7 +687,7 @@ for p in PRODUCTOS:
       <ul>
         <li>{ICONO_CHECK}Original, comprado directo al mayorista</li>
         <li>{ICONO_CHECK}Te enviamos la foto real antes de pagar</li>
-        <li>{ICONO_CHECK}Asesoría por WhatsApp sin compromiso</li>
+        <li>{ICONO_CHECK}Paga en cuotas con Cashea</li>
       </ul>
     </aside>
   </div>

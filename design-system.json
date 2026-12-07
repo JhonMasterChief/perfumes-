@@ -1,12 +1,19 @@
 {
   "$schema": "bakhoor-design-system-v1",
-  "actualizado": "2026-09-22",
+  "actualizado": "2026-12-07",
   "marca": {
     "nombre": "Bakhoor",
     "categoria": "Perfumería árabe (reventa) — Afnan, Armaf, Lattafa, Rasasi, Fragrance World, Maison Alhambra, Fragaby",
-    "ciudades_venta": ["Caracas", "Punto Fijo"],
+    "ciudades_venta": [
+      "Caracas",
+      "Punto Fijo"
+    ],
     "regla_ciudades": "Mencionar SIEMPRE ambas ciudades, nunca asumir o mostrar solo una.",
-    "canales": ["Facebook", "Instagram", "WhatsApp"],
+    "canales": [
+      "Facebook",
+      "Instagram",
+      "WhatsApp"
+    ],
     "cta_unico": "Escríbenos por WhatsApp",
     "tono": {
       "descripcion": "Sofisticado, sensorial, no urgente — opuesto al tono directo de AutoVzla",
@@ -15,15 +22,20 @@
         "Estereotipos visuales cliché de 'lo árabe' (alfombras voladoras, genios, camellos)",
         "Comparar 1 a 1 con una fragancia de diseñador por nombre de marca de lujo (riesgo de publicidad comparativa) — usar familia olfativa en su lugar"
       ]
-    }
+    },
+    "fundacion": 2026
   },
   "paleta": {
+    "azul_noche": "#0F1C2E",
+    "azul_noche_2": "#182A42",
     "negro": "#0B0B0D",
-    "dorado": "#C9A24B",
-    "dorado_claro": "#E7C874",
-    "burdeos_oud": "#6B1E2B",
-    "crema": "#F5EDE0",
-    "regla": "Nunca blanco puro (#FFFFFF). Nunca colores fuera de esta paleta sin pedirlo el usuario explícitamente."
+    "dorado": "#D4A645",
+    "dorado_claro": "#F0CF7A",
+    "burdeos_oud": "#7A1F2F",
+    "crema": "#F8F4EC",
+    "marfil_tarjetas": "#FFFCF6",
+    "verde_confianza": "#1E7A5A",
+    "regla": "Cabecera, pie y bandas en azul noche (pedido de Willy, dic 2026: más presencia y seguridad, estilo Amazon). Negro solo en vitrinas de producto. Verde solo para marcas de confianza (✓). Nunca blanco puro (#FFFFFF). Nunca colores fuera de esta paleta sin pedirlo el usuario."
   },
   "tipografia": {
     "titulos": "Playfair Display",
@@ -56,7 +68,14 @@
     "generador": "build_productos.py (en la raíz del repo, carpeta scripts/ o landing-page/) — regenera catalogo.html + todas las producto/*.html desde una lista PRODUCTOS en Python. Si cambian precios/notas/fotos, editar la lista y volver a correr el script, no editar las 28 páginas a mano."
   },
   "seo": {
-    "implementado": ["title/meta description por página", "Open Graph tags", "schema.org Store (home) y Product/Offer (producto)", "robots.txt", "sitemap.xml (30 URLs)", "favicon + apple-touch-icon + icon-192"],
+    "implementado": [
+      "title/meta description por página",
+      "Open Graph tags",
+      "schema.org Store (home) y Product/Offer (producto)",
+      "robots.txt",
+      "sitemap.xml (30 URLs)",
+      "favicon + apple-touch-icon + icon-192"
+    ],
     "pendiente": "canonical, og:image y sitemap apuntan a bakhoor-ruby.vercel.app — si se compra dominio propio, cambiar SITE en scripts/build_productos.py e index.html/sitemap.xml/robots.txt"
   },
   "infraestructura": {
@@ -66,5 +85,15 @@
     "url_publica": "https://bakhoor-ruby.vercel.app",
     "deploy": "Automático: cualquier git push a main del repo dispara un deploy a producción. No hay paso de deploy separado que confirmar — el punto de confirmación es ANTES del push.",
     "proteccion_vercel": "ssoProtection desactivada (13/09/2026) — el sitio debe ser accesible sin login de Vercel. Si vuelve a pedir login, es una regresión de configuración, no un comportamiento esperado."
+  },
+  "logo": {
+    "emblema": "Arco árabe apuntado en dorado, con una B y una voluta de humo (bakhoor = incienso)",
+    "archivos": [
+      "assets/bakhoor_logo.png (500x500)",
+      "assets/img/logo-76.png y logo-152.png (cabecera)",
+      "favicon-32.png, icon-192.png, apple-touch-icon.png",
+      "og-image.png (1200x630)"
+    ],
+    "lema": "Perfumería árabe · Desde 2026"
   }
 }
