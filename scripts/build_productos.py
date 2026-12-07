@@ -10,6 +10,27 @@ PROD_DIR = OUT / "producto"
 PROD_DIR.mkdir(parents=True, exist_ok=True)
 
 WHATSAPP = "584141462030"
+# Dominio público del sitio. Si se compra un dominio propio, cambiar solo esta línea
+# (y las mismas URLs en index.html, sitemap.xml y robots.txt).
+SITE = "https://bakhoor-ruby.vercel.app"
+OG_IMAGE = f"{SITE}/og-image.png"
+
+# --- Stock ---
+# `stock` de cada producto = unidades disponibles. Arrancó con las cantidades de la
+# factura Shoppex #5678030; actualizarlo a mano cada vez que se venda una pieza y
+# volver a correr este script. Con stock entre 1 y ULTIMAS_UNIDADES_MAX se muestra la
+# etiqueta "Últimas unidades"; con 0 se muestra "Agotado".
+ULTIMAS_UNIDADES_MAX = 4
+
+# --- Género ---
+GENEROS = {"hombre": "Hombre", "mujer": "Mujer", "unisex": "Unisex"}
+
+# --- Fotos reales ---
+# Para publicar la foto real de un producto, guardarla en assets/productos/ con el
+# mismo nombre que su página (ej. assets/productos/lattafa-asad-22.jpg). Si no hay
+# foto se sigue usando el marcador de marca; nunca una foto genérica.
+FOTOS_DIR = Path(__file__).resolve().parent.parent / "assets" / "productos"
+FOTO_EXTS = (".webp", ".jpg", ".jpeg", ".png")
 
 # Formas de pago que se muestran en la web (solo el nombre; los datos de cuenta se dan por WhatsApp).
 # Mantener igual a la lista de index.html (sección "Formas de pago").
@@ -19,61 +40,61 @@ def lista_pagos():
     return " · ".join(PAGOS)
 
 PRODUCTOS = [
-    dict(marca="Afnan", nombre="9pm", tam="3.4oz EDP Hombre", precio=45, apodo="El nocturno intenso",
+    dict(stock=2, genero="hombre", marca="Afnan", nombre="9pm", tam="3.4oz EDP Hombre", precio=45, apodo="El nocturno intenso",
          notas="Oriental amaderado: canela y frutas rojas de salida, oud y vainilla de fondo."),
-    dict(marca="Afnan", nombre="9am", tam="3.4oz EDP Mujer", precio=40, apodo="El fresco de día",
+    dict(stock=2, genero="mujer", marca="Afnan", nombre="9am", tam="3.4oz EDP Mujer", precio=40, apodo="El fresco de día",
          notas="Floral afrutado: bergamota y pera, con un fondo cálido de sándalo."),
-    dict(marca="Armaf", nombre="Club de Nuit Intense", tam="3.6oz EDT Hombre", precio=55, apodo="El clásico de la casa",
+    dict(stock=3, genero="hombre", marca="Armaf", nombre="Club de Nuit Intense", tam="3.6oz EDT Hombre", precio=55, apodo="El clásico de la casa",
          notas="Afrutado-especiado: piña y manzana de salida, abedul ahumado de fondo."),
-    dict(marca="Armaf", nombre="Club de Nuit", tam="3.6oz EDP Mujer", precio=50, apodo="Su versión femenina",
+    dict(stock=2, genero="mujer", marca="Armaf", nombre="Club de Nuit", tam="3.6oz EDP Mujer", precio=50, apodo="Su versión femenina",
          notas="Floral-frutal con un fondo amaderado suave — la versión femenina de la línea insignia."),
-    dict(marca="Armaf", nombre="Odyssey Mandarin Sky", tam="3.4oz EDP Hombre", precio=45, apodo="Cítrico y fresco",
+    dict(stock=2, genero="hombre", marca="Armaf", nombre="Odyssey Mandarin Sky", tam="3.4oz EDP Hombre", precio=45, apodo="Cítrico y fresco",
          notas="Cítrico-amaderado: mandarina fresca con fondo de cedro y almizcle."),
-    dict(marca="Armaf", nombre="Club de Nuit Iconic Blue", tam="3.6oz EDP Hombre", precio=65, apodo="El acuático",
+    dict(stock=1, genero="hombre", marca="Armaf", nombre="Club de Nuit Iconic Blue", tam="3.6oz EDP Hombre", precio=65, apodo="El acuático",
          notas="Acuático-aromático: notas marinas frescas sobre un fondo amaderado limpio."),
-    dict(marca="Armaf", nombre="Club de Nuit Untold", tam="3.6oz EDP Unisex", precio=70, apodo="El más intenso",
+    dict(stock=2, genero="unisex", marca="Armaf", nombre="Club de Nuit Untold", tam="3.6oz EDP Unisex", precio=70, apodo="El más intenso",
          notas="Especiado-ambarado — la versión más intensa y unisex de la familia Club de Nuit."),
-    dict(marca="Armaf", nombre="Club de Nuit Extrait", tam="70ml Extrait de Parfum Mujer", precio=50, apodo="Máxima duración",
+    dict(stock=2, genero="mujer", marca="Armaf", nombre="Club de Nuit Extrait", tam="70ml Extrait de Parfum Mujer", precio=50, apodo="Máxima duración",
          notas="Concentración extrait de la línea Club de Nuit — mayor duración y proyección."),
-    dict(marca="Armaf", nombre="Odyssey Mandarin Sky Elixir", tam="3.4oz EDP Hombre", precio=50, apodo="Versión concentrada",
+    dict(stock=2, genero="hombre", marca="Armaf", nombre="Odyssey Mandarin Sky Elixir", tam="3.4oz EDP Hombre", precio=50, apodo="Versión concentrada",
          notas="La versión elixir del Mandarin Sky original: más concentrada e intensa."),
-    dict(marca="Armaf", nombre="Club de Nuit Intense", tam="Set de viaje (mini + gel + body spray)", precio=70, apodo="Para llevar a todos lados",
+    dict(stock=2, genero="hombre", marca="Armaf", nombre="Club de Nuit Intense", tam="Set de viaje (mini + gel + body spray)", precio=70, apodo="Para llevar a todos lados",
          notas="El Club de Nuit Intense en formato de viaje completo."),
-    dict(marca="Armaf", nombre="Odyssey Candee", tam="Set completo Mujer (EDT + loción + deo + shampoo)", precio=40, apodo="El dulce completo",
+    dict(stock=1, genero="mujer", marca="Armaf", nombre="Odyssey Candee", tam="Set completo Mujer (EDT + loción + deo + shampoo)", precio=40, apodo="El dulce completo",
          notas="Gourmand dulce: notas de caramelo y frutas blancas, set de cuidado completo."),
-    dict(marca="Fragaby", nombre="Fragaby 2", tam="100ml EDP", precio=40, apodo="El económico de firma",
+    dict(stock=2, genero="unisex", marca="Fragaby", nombre="Fragaby 2", tam="100ml EDP", precio=40, apodo="El económico de firma",
          notas="Amaderado especiado de firma propia — alternativa económica de proyección duradera."),
-    dict(marca="Armaf", nombre="Club de Nuit Intense Overdose", tam="3.4oz Extrait de Parfum", precio=85, apodo="El más fuerte de todos",
+    dict(stock=2, genero="hombre", marca="Armaf", nombre="Club de Nuit Intense Overdose", tam="3.4oz Extrait de Parfum", precio=85, apodo="El más fuerte de todos",
          notas="La versión más concentrada e intensa de toda la familia Club de Nuit."),
-    dict(marca="Fragrance World", nombre="Liquid Brun", tam="100ml EDP (by French Avenue)", precio=60, apodo="Cuero y especias",
+    dict(stock=2, genero="hombre", marca="Fragrance World", nombre="Liquid Brun", tam="100ml EDP (by French Avenue)", precio=60, apodo="Cuero y especias",
          notas="Amaderado oriental profundo, inspirado en las fragancias árabes clásicas de cuero y especias."),
-    dict(marca="Fragrance World", nombre="Aether", tam="3.4oz EDP Unisex", precio=60, apodo="El unisex versátil",
+    dict(stock=2, genero="unisex", marca="Fragrance World", nombre="Aether", tam="3.4oz EDP Unisex", precio=60, apodo="El unisex versátil",
          notas="Fresco-amaderado unisex, versátil para uso diario."),
-    dict(marca="Lattafa", nombre="Pride King of Arabia", tam="3.4oz EDP Hombre", precio=45, apodo="Dulce y real",
+    dict(stock=2, genero="hombre", marca="Lattafa", nombre="Pride King of Arabia", tam="3.4oz EDP Hombre", precio=45, apodo="Dulce y real",
          notas="Oriental dulce: azafrán y miel de salida, oud y ámbar de fondo."),
-    dict(marca="Lattafa", nombre="Asad Elixir", tam="3.4oz EDP Unisex", precio=50, apodo="El Asad más intenso",
+    dict(stock=2, genero="unisex", marca="Lattafa", nombre="Asad Elixir", tam="3.4oz EDP Unisex", precio=50, apodo="El Asad más intenso",
          notas="Versión concentrada del clásico Asad — más intensa y de mayor duración."),
-    dict(marca="Lattafa", nombre="Badee Al Oud Noble Blush", tam="Set (100ml EDP + 200ml spray corporal)", precio=45, apodo="Floral con oud",
+    dict(stock=2, genero="mujer", marca="Lattafa", nombre="Badee Al Oud Noble Blush", tam="Set (100ml EDP + 200ml spray corporal)", precio=45, apodo="Floral con oud",
          notas="Floral afrutado con un fondo de oud, en formato perfume + spray corporal."),
-    dict(marca="Lattafa", nombre="Yara Moi", tam="3.4oz EDP Unisex", precio=40, apodo="Yara, para todos",
+    dict(stock=2, genero="unisex", marca="Lattafa", nombre="Yara Moi", tam="3.4oz EDP Unisex", precio=40, apodo="Yara, para todos",
          notas="Floral dulce: vainilla y frutas blancas — la versión unisex de Yara."),
-    dict(marca="Lattafa", nombre="Khamrah Qahwa", tam="3.4oz EDP Unisex", precio=50, apodo="Notas de café",
+    dict(stock=1, genero="unisex", marca="Lattafa", nombre="Khamrah Qahwa", tam="3.4oz EDP Unisex", precio=50, apodo="Notas de café",
          notas="Gourmand especiado: notas de café y canela sobre un fondo ambarado."),
-    dict(marca="Lattafa", nombre="Badee Al Oud Noble Blush", tam="3.4oz EDP Mujer", precio=40, apodo="El floral con fondo de oud",
+    dict(stock=1, genero="mujer", marca="Lattafa", nombre="Badee Al Oud Noble Blush", tam="3.4oz EDP Mujer", precio=40, apodo="El floral con fondo de oud",
          notas="Floral afrutado con fondo de oud — la versión femenina de la línea."),
-    dict(marca="Lattafa", nombre="Asad", tam="3.4oz EDP Hombre", precio=40, apodo="El más pedido de Lattafa",
+    dict(stock=4, genero="hombre", marca="Lattafa", nombre="Asad", tam="3.4oz EDP Hombre", precio=40, apodo="El más pedido de Lattafa",
          notas="Amaderado especiado clásico — el Lattafa para hombre que más se repite en los pedidos."),
-    dict(marca="Lattafa", nombre="Yara", tam="Set (100ml EDP + 200ml spray corporal)", precio=45, apodo="El floral best-seller",
+    dict(stock=2, genero="mujer", marca="Lattafa", nombre="Yara", tam="Set (100ml EDP + 200ml spray corporal)", precio=45, apodo="El floral best-seller",
          notas="El floral más vendido de Lattafa, en formato perfume + spray corporal."),
-    dict(marca="Maison Alhambra", nombre="Philos Centro", tam="3.4oz EDP Unisex", precio=20, apodo="El ligero de diario",
+    dict(stock=2, genero="unisex", marca="Maison Alhambra", nombre="Philos Centro", tam="3.4oz EDP Unisex", precio=20, apodo="El ligero de diario",
          notas="Fresco cítrico-amaderado, ligero y versátil para uso diario."),
-    dict(marca="Rasasi", nombre="Shuhrah", tam="3.0oz EDP Mujer", precio=25, apodo="Suave y floral",
+    dict(stock=2, genero="mujer", marca="Rasasi", nombre="Shuhrah", tam="3.0oz EDP Mujer", precio=25, apodo="Suave y floral",
          notas="Floral afrutado suave, ideal para el día."),
-    dict(marca="Rasasi", nombre="Shuhrah", tam="3.0oz EDP Hombre", precio=30, apodo="Fresco y amaderado",
+    dict(stock=2, genero="hombre", marca="Rasasi", nombre="Shuhrah", tam="3.0oz EDP Hombre", precio=30, apodo="Fresco y amaderado",
          notas="Amaderado fresco — la versión masculina de Shuhrah."),
-    dict(marca="Rasasi", nombre="Hawas", tam="3.4oz EDP Hombre", precio=55, apodo="El favorito clásico",
+    dict(stock=2, genero="hombre", marca="Rasasi", nombre="Hawas", tam="3.4oz EDP Hombre", precio=55, apodo="El favorito clásico",
          notas="Amaderado-acuático: manzana y bergamota de salida, ámbar y almizcle de fondo."),
-    dict(marca="Rasasi", nombre="Hawas Diva", tam="3.4oz EDP Mujer", precio=60, apodo="Su versión femenina",
+    dict(stock=3, genero="mujer", marca="Rasasi", nombre="Hawas Diva", tam="3.4oz EDP Mujer", precio=60, apodo="Su versión femenina",
          notas="Floral oriental intenso — la versión femenina de Hawas, con más dulzura."),
 ]
 
@@ -86,6 +107,32 @@ def slugify(s):
 for i, p in enumerate(PRODUCTOS, start=1):
     p["num"] = i
     p["slug"] = slugify(f"{p['marca']}-{p['nombre']}-{i}")
+    assert p["genero"] in GENEROS, p
+    p["foto"] = next((f"assets/productos/{p['slug']}{ext}" for ext in FOTO_EXTS
+                      if (FOTOS_DIR / f"{p['slug']}{ext}").exists()), None)
+
+
+def etiqueta_stock_html(p):
+    """Etiqueta de disponibilidad: '' si hay stock normal."""
+    n = p["stock"]
+    if n <= 0:
+        return '<span class="etq-stock agotado">Agotado</span>'
+    if n <= ULTIMAS_UNIDADES_MAX:
+        texto = "Última unidad" if n == 1 else f"Últimas {n} unidades"
+        return f'<span class="etq-stock">{texto}</span>'
+    return ""
+
+
+def tam_con_genero(p):
+    g = GENEROS[p["genero"]]
+    return p["tam"] if g.lower() in p["tam"].lower() else f"{p['tam']} · {g}"
+
+
+def foto_html(p, base, pattern_id):
+    if p["foto"]:
+        alt = f"{p['marca']} {p['nombre']} — foto real"
+        return f'<div class="img-real"><img src="{base}{p["foto"]}" alt="{alt}" loading="lazy"></div>'
+    return placeholder_html(pattern_id)
 
 CSS_COMUN = """
 :root {
@@ -112,6 +159,8 @@ nav a:hover { color: var(--bkh-oro-claro); }
 footer { background: var(--bkh-negro); color: rgba(245,237,224,.55); padding: 26px 0; font-size: 13px; }
 footer .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
 footer a { color: var(--bkh-oro); text-decoration: none; }
+.etq-stock { display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--bkh-crema); background: var(--bkh-burdeos); padding: 4px 9px; border-radius: 2px; white-space: nowrap; }
+.etq-stock.agotado { background: var(--bkh-texto-suave); }
 @media (max-width: 760px) { nav { display: none; } .btn-wsp { padding: 9px 16px; font-size: 13px; } footer .wrap { flex-direction: column; text-align: center; } }
 """
 
@@ -119,7 +168,10 @@ HEAD_COMUN = """<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" sizes="32x32" href="{base}favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="{base}apple-touch-icon.png">
-<meta name="theme-color" content="#0B0B0D">"""
+<meta name="theme-color" content="#0B0B0D">
+<!-- Vercel Web Analytics (se activa en Vercel → proyecto bakhoor → Analytics) -->
+<script>window.va = window.va || function () {{ (window.vaq = window.vaq || []).push(arguments); }};</script>
+<script defer src="/_vercel/insights/script.js"></script>"""
 
 HEADER_HTML = """<header>
   <div class="wrap">
@@ -182,8 +234,23 @@ CATALOGO_CSS = """
 .cat-item .tam { font-size: 12.5px; color: var(--bkh-texto-suave); margin-bottom: 14px; }
 .cat-item .precio { font-family: 'Playfair Display', serif; font-size: 20px; }
 .cat-header .tasa-bcv-nota { color: rgba(245,237,224,.6); margin-top: 14px; }
+.cat-item .fila-sup { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 22px; }
+.cat-item .thumb { display: block; width: 100%; aspect-ratio: 1/1; object-fit: cover; margin: 12px 0 4px; background: var(--bkh-negro); }
+.cat-item.agotado { opacity: .55; }
+.cat-item[hidden] { display: none; }
+.filtros { padding: 34px 0 0; display: flex; flex-wrap: wrap; gap: 18px 34px; align-items: flex-end; }
+.filtro-grupo .etq { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--bkh-burdeos); font-weight: 700; margin-bottom: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: inherit; font-size: 13.5px; font-weight: 500; padding: 7px 16px; border: 1px solid rgba(11,11,13,.25); background: transparent; color: var(--bkh-negro); border-radius: 2px; cursor: pointer; }
+.chip:hover { border-color: var(--bkh-oro); }
+.chip[aria-pressed="true"] { background: var(--bkh-negro); color: var(--bkh-oro-claro); border-color: var(--bkh-negro); }
+.filtro-grupo select { font: inherit; font-size: 14px; padding: 7px 12px; border: 1px solid rgba(11,11,13,.25); background: var(--bkh-crema); border-radius: 2px; min-width: 200px; }
+.filtros-resumen { padding: 18px 0 0; font-size: 13.5px; color: var(--bkh-texto-suave); }
+.filtros-resumen button { font: inherit; background: none; border: 0; color: var(--bkh-burdeos); text-decoration: underline; cursor: pointer; padding: 0 0 0 8px; }
+.sin-resultados { padding: 50px 0 90px; text-align: center; color: var(--bkh-texto-suave); }
+.cat-grid { padding-top: 0; margin-top: 22px; }
 @media (max-width: 860px) { .cat-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 560px) { .cat-grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .cat-grid { grid-template-columns: 1fr; } .filtro-grupo select { width: 100%; } .filtros { flex-direction: column; align-items: stretch; } }
 """
 
 PRODUCTO_CSS = """
@@ -195,6 +262,9 @@ PRODUCTO_CSS = """
   display: flex; align-items: center; justify-content: center; overflow: hidden;
   border: 1px solid rgba(201,162,75,.3);
 }
+.img-real { aspect-ratio: 1/1.1; background: var(--bkh-negro); border: 1px solid rgba(201,162,75,.3); overflow: hidden; }
+.img-real img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ficha-info .etq-stock { font-size: 12px; margin-bottom: 14px; }
 .img-placeholder .patron-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .img-placeholder .botella { position: relative; width: 90px; height: 144px; z-index: 2; }
 .img-placeholder .placeholder-nota {
@@ -233,6 +303,17 @@ PAGE_TMPL = """<!doctype html>
 <title>{title}</title>
 <meta name="description" content="{description}">
 <link rel="canonical" href="{canonical}">
+<meta property="og:type" content="{og_type}">
+<meta property="og:site_name" content="Bakhoor">
+<meta property="og:locale" content="es_VE">
+<meta property="og:url" content="{canonical}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{description}">
+<meta property="og:image" content="{og_image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{og_image}">
 {extra_head}
 {head_comun}
 <style>{css_comun}{css_extra}</style>
@@ -249,13 +330,72 @@ PAGE_TMPL = """<!doctype html>
 # ---------- Página de catálogo ----------
 items_html = []
 for p in PRODUCTOS:
-    items_html.append(f"""<a class="cat-item" href="producto/{p['slug']}.html">
-  <div class="no">Nº {p['num']:02d}</div>
+    thumb = (f'<img class="thumb" src="{p["foto"]}" alt="{p["marca"]} {p["nombre"]}" loading="lazy">'
+             if p["foto"] else "")
+    clase = "cat-item agotado" if p["stock"] <= 0 else "cat-item"
+    items_html.append(f"""<a class="{clase}" href="producto/{p['slug']}.html" data-genero="{p['genero']}" data-marca="{slugify(p['marca'])}">
+  <div class="fila-sup"><span class="no">Nº {p['num']:02d}</span>{etiqueta_stock_html(p)}</div>{thumb}
   <div class="marca-mini">{p['marca']}</div>
   <h3>{p['nombre']}</h3>
-  <div class="tam">{p['tam']}</div>
+  <div class="tam">{tam_con_genero(p)}</div>
   <div class="precio">${p['precio']}</div>
 </a>""")
+
+marcas = sorted({p["marca"] for p in PRODUCTOS})
+chips_genero = '<button type="button" class="chip" data-genero="" aria-pressed="true">Todos</button>' + "".join(
+    f'<button type="button" class="chip" data-genero="{g}" aria-pressed="false">{nombre}</button>'
+    for g, nombre in GENEROS.items())
+opciones_marca = '<option value="">Todas las marcas</option>' + "".join(
+    f'<option value="{slugify(m)}">{m} ({sum(1 for p in PRODUCTOS if p["marca"] == m)})</option>' for m in marcas)
+
+FILTROS_JS = """<script>
+(function () {
+  var items = Array.prototype.slice.call(document.querySelectorAll('.cat-item'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-genero]'));
+  var selMarca = document.getElementById('filtro-marca');
+  var resumen = document.getElementById('filtros-conteo');
+  var limpiar = document.getElementById('filtros-limpiar');
+  var vacio = document.getElementById('sin-resultados');
+  var estado = { genero: '', marca: '' };
+
+  function leerURL() {
+    var q = new URLSearchParams(location.search);
+    estado.genero = q.get('genero') || '';
+    estado.marca = q.get('marca') || '';
+  }
+  function escribirURL() {
+    var q = new URLSearchParams();
+    if (estado.genero) q.set('genero', estado.genero);
+    if (estado.marca) q.set('marca', estado.marca);
+    var s = q.toString();
+    history.replaceState(null, '', location.pathname + (s ? '?' + s : ''));
+  }
+  function aplicar() {
+    var visibles = 0;
+    items.forEach(function (el) {
+      var ok = (!estado.genero || el.dataset.genero === estado.genero) &&
+               (!estado.marca || el.dataset.marca === estado.marca);
+      el.hidden = !ok;
+      if (ok) visibles++;
+    });
+    chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c.dataset.genero === estado.genero)); });
+    selMarca.value = estado.marca;
+    resumen.textContent = visibles === items.length
+      ? 'Mostrando las ' + items.length + ' fragancias'
+      : 'Mostrando ' + visibles + ' de ' + items.length + ' fragancias';
+    limpiar.hidden = !(estado.genero || estado.marca);
+    vacio.hidden = visibles !== 0;
+  }
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () { estado.genero = c.dataset.genero; escribirURL(); aplicar(); });
+  });
+  selMarca.addEventListener('change', function () { estado.marca = selMarca.value; escribirURL(); aplicar(); });
+  limpiar.addEventListener('click', function () { estado.genero = ''; estado.marca = ''; escribirURL(); aplicar(); });
+  leerURL();
+  if (!Array.prototype.some.call(selMarca.options, function (o) { return o.value === estado.marca; })) estado.marca = '';
+  aplicar();
+})();
+</script>"""
 
 catalogo_body = f"""<section class="cat-header">
   <div class="wrap">
@@ -266,15 +406,29 @@ catalogo_body = f"""<section class="cat-header">
   </div>
 </section>
 <section class="wrap">
+  <div class="filtros" role="group" aria-label="Filtrar catálogo">
+    <div class="filtro-grupo">
+      <div class="etq">Para</div>
+      <div class="chips">{chips_genero}</div>
+    </div>
+    <div class="filtro-grupo">
+      <label class="etq" for="filtro-marca">Marca</label>
+      <select id="filtro-marca">{opciones_marca}</select>
+    </div>
+  </div>
+  <div class="filtros-resumen" aria-live="polite"><span id="filtros-conteo">Mostrando las {len(PRODUCTOS)} fragancias</span><button type="button" id="filtros-limpiar" hidden>Quitar filtros</button></div>
   <div class="cat-grid">
     {''.join(items_html)}
   </div>
-</section>"""
+  <p class="sin-resultados" id="sin-resultados" hidden>No hay fragancias con esa combinación. Prueba otra marca o escríbenos: te buscamos algo parecido.</p>
+</section>
+{FILTROS_JS}"""
 
 catalogo_html = PAGE_TMPL.format(
     title="Catálogo completo — Bakhoor Perfumería Árabe",
     description=f"Las {len(PRODUCTOS)} fragancias árabes originales disponibles ahora en Bakhoor: Afnan, Armaf, Lattafa, Rasasi y más. Precios y notas por pieza.",
-    canonical="https://bakhoor.ve/catalogo.html",
+    canonical=f"{SITE}/catalogo.html",
+    og_type="website", og_image=OG_IMAGE,
     extra_head="",
     base="",
     head_comun=HEAD_COMUN.format(base=""),
@@ -303,9 +457,10 @@ for p in PRODUCTOS:
     body = f"""<div class="wrap">
   <div class="migas"><a href="../index.html">Inicio</a> / <a href="../catalogo.html">Catálogo</a> / {p['marca']} {p['nombre']}</div>
   <div class="ficha">
-    {placeholder_html('p' + str(p['num']))}
+    {foto_html(p, '../', 'p' + str(p['num']))}
     <div class="ficha-info">
-      <div class="marca-mini">{p['marca']} · Nº {p['num']:02d}</div>
+      <div class="marca-mini">{p['marca']} · Nº {p['num']:02d} · {GENEROS[p['genero']]}</div>
+      {etiqueta_stock_html(p)}
       <h1>{p['nombre']}</h1>
       <div class="tam">{p['tam']}</div>
       <div class="apodo">{p['apodo']}</div>
@@ -328,12 +483,12 @@ for p in PRODUCTOS:
   "@type": "Product",
   "name": "{p['marca']} {p['nombre']} — {p['tam']}",
   "brand": {{ "@type": "Brand", "name": "{p['marca']}" }},
-  "description": "{p['notas']}",
+  "description": "{p['notas']}",{(chr(10) + '  "image": "https://bakhoor.ve/' + p['foto'] + '",') if p['foto'] else ''}
   "offers": {{
     "@type": "Offer",
     "price": "{p['precio']}",
     "priceCurrency": "USD",
-    "availability": "https://schema.org/InStock",
+    "availability": "https://schema.org/{'InStock' if p['stock'] > 0 else 'OutOfStock'}",
     "areaServed": ["Caracas", "Punto Fijo"]
   }}
 }}
@@ -342,7 +497,8 @@ for p in PRODUCTOS:
     page = PAGE_TMPL.format(
         title=f"{p['marca']} {p['nombre']} — Bakhoor Perfumería Árabe",
         description=f"{p['marca']} {p['nombre']} ({p['tam']}) — {p['notas']} Disponible por ${p['precio']} en Bakhoor, entregas en Caracas y Punto Fijo.",
-        canonical=f"https://bakhoor.ve/producto/{p['slug']}.html",
+        canonical=f"{SITE}/producto/{p['slug']}.html",
+        og_type="product", og_image=OG_IMAGE,
         extra_head=product_ld,
         base="../",
         head_comun=HEAD_COMUN.format(base="../"),

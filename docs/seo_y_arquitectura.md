@@ -18,7 +18,8 @@ Si más adelante el negocio crece y se necesita algo más (formulario de pedido,
 - `<title>` y `<meta name="description">` con las palabras clave reales del negocio (perfumes árabes, marcas, ciudades).
 - Open Graph (`og:title`, `og:description`, `og:image`) para que se vea bien cuando se comparta el link en WhatsApp/Facebook/Instagram.
 - Datos estructurados (`schema.org/Store`) con `areaServed` en Caracas y Punto Fijo — ayuda a que buscadores entiendan que el negocio sirve a esas dos ciudades específicamente.
-- `rel="canonical"` ya está en el HTML, pero apunta a `https://bakhoor.ve/` como **placeholder** — no es un dominio real todavía. Hay que reemplazarlo por el dominio real en cuanto se compre uno (o quitarlo si la página solo va a vivir en Facebook/Instagram y no en un dominio propio).
+- `rel="canonical"`, `og:url`/`og:image` (imagen `og-image.png` de 1200×630), sitemap y robots apuntan a `https://bakhoor-ruby.vercel.app` (actualizado 07/12/2026). Si se compra un dominio propio, cambiarlo en `scripts/build_productos.py` (`SITE`), `index.html`, `sitemap.xml` y `robots.txt`.
+- Analítica: Vercel Web Analytics (script `/_vercel/insights/script.js` en todas las páginas). Se activa en Vercel → proyecto `bakhoor` → Analytics.
 
 ## Rediseño (13/09/2026) — de genérico a algo con dirección propia
 El usuario pidió mejorar mucho la página porque se veía genérica. Se aplicó la skill `frontend-design-direction` (importada de ECC) y el checklist de "AI slop" de `design-system` para auditar y corregir:
