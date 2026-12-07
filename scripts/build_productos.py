@@ -59,6 +59,8 @@ FAMILIAS = {
 # 2) Foto oficial de la marca (img_marca), elegida por Willy el 07/12/2026 hasta tener
 #    fotos propias; siempre marcada "Imagen referencial". Se carga del CDN de la tienda
 #    oficial de cada casa y, si deja de cargar, la página vuelve sola al marcador.
+# 2b) Imagen del catálogo PDF de Willy (assets/productos/catalogo/<id>.jpg), para las
+#    referencias que ninguna tienda oficial publica. También marcada "Imagen referencial".
 # 3) Marcador de marca (botella dorada). Nunca una foto genérica.
 FOTOS_DIR = Path(__file__).resolve().parent.parent / "assets" / "productos"
 FOTO_EXTS = (".webp", ".jpg", ".jpeg", ".png")
@@ -83,6 +85,8 @@ for i, p in enumerate(PRODUCTOS, start=1):
     p["foto"] = next((f"assets/productos/{p['id']}{ext}" for ext in FOTO_EXTS
                       if (FOTOS_DIR / f"{p['id']}{ext}").exists()), None)
     p["img_marca"] = f"{p['img_marca']}&width={IMG_ANCHO}" if p.get("img_marca") else None
+    p["img_cat"] = (f"assets/productos/catalogo/{p['id']}.jpg"
+                    if not p["img_marca"] and (FOTOS_DIR / "catalogo" / f"{p['id']}.jpg").exists() else None)
     p["es_set"] = "set" in (p["tam"] + " " + p["nombre"]).lower()
 
 FAVORITOS = [p["num"] for p in sorted((p for p in PRODUCTOS if p.get("favorito")), key=lambda p: p["favorito"])]
@@ -154,6 +158,9 @@ def foto_tag(p, base, clase_img=""):
     if p["img_marca"]:
         return "", (f'<img src="{p["img_marca"]}" alt="{esc(alt)} — imagen referencial de la marca" '
                     f'loading="lazy" referrerpolicy="no-referrer" data-ref>'), True
+    if p["img_cat"]:
+        return "", (f'<img src="{base}{p["img_cat"]}" alt="{esc(alt)} — imagen referencial" '
+                    f'loading="lazy" data-ref>'), True
     return "ph", "", False
 
 
@@ -283,7 +290,7 @@ def footer_html(base, wsp_href):
       <li><a href="{wsp_href}" target="_blank" rel="noopener">WhatsApp 0424 696 9440</a></li>
     </ul></div>
   </div>
-  <div class="legal">© 2026 Bakhoor — Perfumería árabe · Caracas y Punto Fijo. Las imágenes marcadas como “referencial” son fotos oficiales de cada marca; pide la foto real de tu pieza por WhatsApp. Marcas y nombres de producto pertenecen a sus dueños.</div>
+  <div class="legal">© 2026 Bakhoor — Perfumería árabe · Caracas y Punto Fijo. Las imágenes marcadas como “referencial” son fotos oficiales o de catálogo de cada perfume; pide la foto real de tu pieza por WhatsApp. Marcas y nombres de producto pertenecen a sus dueños.</div>
 </footer>
 <nav class="barra-inferior" aria-label="Accesos rápidos">
   <a href="{base}index.html">{ICONO_CASA}<span>Inicio</span></a>
@@ -341,7 +348,7 @@ def pagina(base, title, description, canonical, og_type, extra_head, wsp_href, b
 import json
 datos = [dict(slug=p["slug"], tam=p["tam"], marca=p["marca"], marcaSlug=p["marca_slug"], nombre=p["nombre"], precio=p["precio"],
               genero=p["genero"], familia=p["familia"], stock=p["stock"],
-              img=p["foto"] or p["img_marca"],
+              img=p["foto"] or p["img_marca"] or p["img_cat"],
               buscar=" ".join([p["marca"], p["nombre"], p["tam"], p["apodo"], p["notas"], GENEROS[p["genero"]],
                                FAMILIAS[p["familia"]][0], FAMILIAS[p["familia"]][1]]))
          for p in PRODUCTOS]
@@ -361,7 +368,7 @@ def mini_cuadro(productos, base, textos):
 def primeros(cond, n, preferir=()):
     lista = [POR_ID[i] for i in preferir if cond(POR_ID[i])]
     lista += [p for p in PRODUCTOS if cond(p) and p not in lista]
-    con_img = [p for p in lista if p["img_marca"] or p["foto"]]
+    con_img = [p for p in lista if p["img_marca"] or p["foto"] or p["img_cat"]]
     return (con_img + [p for p in lista if p not in con_img])[:n]
 
 
@@ -370,7 +377,7 @@ ellas = primeros(lambda p: p["genero"] == "mujer", 4, ("lattafa-yara-set", "afna
 sets = primeros(lambda p: p["es_set"], 4, ("lattafa-yara-set", "armaf-club-de-nuit-intense-set-viaje", "armaf-odyssey-candee-set", "lattafa-badee-al-oud-noble-blush-set"))
 todos_sets = [p for p in PRODUCTOS if p["es_set"]]
 favoritos = [POR_NUM[n] for n in FAVORITOS]
-hasta45 = sorted([p for p in PRODUCTOS if p["precio"] <= 45], key=lambda p: (p["img_marca"] is None and not p["foto"], p["precio"]))
+hasta45 = sorted([p for p in PRODUCTOS if p["precio"] <= 45], key=lambda p: (not (p["img_marca"] or p["foto"] or p["img_cat"]), p["precio"]))
 vitrina = [POR_ID["lattafa-asad"], POR_ID["lattafa-yara-set"], POR_ID["rasasi-hawas"]]
 
 vitrina_html = "".join(
@@ -439,7 +446,7 @@ index_body = f"""<section class="hero">
     <div>
       <div class="kicker">Perfumería árabe · Desde 2026</div>
       <h1>El lujo de Oriente, <em>original</em> y a un mensaje de distancia</h1>
-      <p class="sub">Lattafa, Armaf, Rasasi, Afnan y más, compradas directo al mayorista. Elige aquí, confirma por WhatsApp y recíbelo en Caracas o Punto Fijo. Puedes pagar en cuotas con Cashea.</p>
+      <p class="sub">Lattafa, Armaf, Rasasi, Afnan y más. Pide hoy, coordina por WhatsApp y recíbelo en Caracas o Punto Fijo. Llévalo en cuotas con Cashea.</p>
       <div class="acciones">
         <a class="btn-wsp btn-grande" href="{WSP_GENERAL}" target="_blank" rel="noopener">{ICONO_WSP}Escríbenos por WhatsApp</a>
         <a class="btn-sec btn-grande" href="catalogo.html">Ver las {len(PRODUCTOS)} fragancias</a>
@@ -633,7 +640,7 @@ for p in PRODUCTOS:
     relacionados = relacionados[:10]
 
     clase, img, ref = foto_tag(p, "../")
-    pie = ("Imagen referencial de la marca. Antes de pagar te enviamos la foto real de tu pieza." if ref
+    pie = ("Imagen referencial. Antes de pagar te enviamos la foto real de tu pieza." if ref
            else "Foto real de la pieza." if p["foto"] else "")
     n = p["stock"]
     if n <= 0:
@@ -697,7 +704,8 @@ for p in PRODUCTOS:
   </section>
 </div>"""
 
-    imagen_ld = f'{SITE}/{p["foto"]}' if p["foto"] else p["img_marca"]
+    imagen_ld = (f'{SITE}/{p["foto"]}' if p["foto"] else p["img_marca"]
+                 or (f'{SITE}/{p["img_cat"]}' if p["img_cat"] else None))
     ld = {
         "@context": "https://schema.org", "@type": "Product",
         "name": f"{p['marca']} {p['nombre']} — {p['tam']}",

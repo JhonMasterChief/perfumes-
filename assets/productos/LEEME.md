@@ -37,3 +37,6 @@ Consejo: foto cuadrada, fondo liso, que se vea la caja y la botella. 1200 px bas
 | Rasasi Shuhrah Hombre (3.0oz EDP Hombre) | `rasasi-shuhrah-hombre.jpg` |
 | Rasasi Hawas (3.4oz EDP Hombre) | `rasasi-hawas.jpg` |
 | Rasasi Hawas Diva (3.4oz EDP Mujer) | `rasasi-hawas-diva.jpg` |
+
+## catalogo/
+Imágenes sacadas del catálogo PDF de Willy (octubre 2026) para los perfumes sin foto oficial en ninguna tienda de la marca. Se muestran como "Imagen referencial" y solo si el perfume no tiene foto propia ni `img_marca`.
