@@ -37,6 +37,8 @@ nav a:hover { color: var(--bkh-oro-claro); }
 footer { background: var(--bkh-negro); color: rgba(245,237,224,.55); padding: 26px 0; font-size: 13px; }
 footer .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
 footer a { color: var(--bkh-oro); text-decoration: none; }
+.etq-stock { display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--bkh-crema); background: var(--bkh-burdeos); padding: 4px 9px; border-radius: 2px; white-space: nowrap; }
+.etq-stock.agotado { background: var(--bkh-texto-suave); }
 @media (max-width: 760px) { nav { display: none; } .btn-wsp { padding: 9px 16px; font-size: 13px; } footer .wrap { flex-direction: column; text-align: center; } }
 
 .cat-header { background: var(--bkh-negro); color: var(--bkh-crema); padding: 60px 0 44px; text-align: center; }
@@ -51,8 +53,23 @@ footer a { color: var(--bkh-oro); text-decoration: none; }
 .cat-item h3 { font-size: 20px; margin-bottom: 4px; }
 .cat-item .tam { font-size: 12.5px; color: var(--bkh-texto-suave); margin-bottom: 14px; }
 .cat-item .precio { font-family: 'Playfair Display', serif; font-size: 20px; }
+.cat-item .fila-sup { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 22px; }
+.cat-item .thumb { display: block; width: 100%; aspect-ratio: 1/1; object-fit: cover; margin: 12px 0 4px; background: var(--bkh-negro); }
+.cat-item.agotado { opacity: .55; }
+.cat-item[hidden] { display: none; }
+.filtros { padding: 34px 0 0; display: flex; flex-wrap: wrap; gap: 18px 34px; align-items: flex-end; }
+.filtro-grupo .etq { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--bkh-burdeos); font-weight: 700; margin-bottom: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: inherit; font-size: 13.5px; font-weight: 500; padding: 7px 16px; border: 1px solid rgba(11,11,13,.25); background: transparent; color: var(--bkh-negro); border-radius: 2px; cursor: pointer; }
+.chip:hover { border-color: var(--bkh-oro); }
+.chip[aria-pressed="true"] { background: var(--bkh-negro); color: var(--bkh-oro-claro); border-color: var(--bkh-negro); }
+.filtro-grupo select { font: inherit; font-size: 14px; padding: 7px 12px; border: 1px solid rgba(11,11,13,.25); background: var(--bkh-crema); border-radius: 2px; min-width: 200px; }
+.filtros-resumen { padding: 18px 0 0; font-size: 13.5px; color: var(--bkh-texto-suave); }
+.filtros-resumen button { font: inherit; background: none; border: 0; color: var(--bkh-burdeos); text-decoration: underline; cursor: pointer; padding: 0 0 0 8px; }
+.sin-resultados { padding: 50px 0 90px; text-align: center; color: var(--bkh-texto-suave); }
+.cat-grid { padding-top: 0; margin-top: 22px; }
 @media (max-width: 860px) { .cat-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 560px) { .cat-grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .cat-grid { grid-template-columns: 1fr; } .filtro-grupo select { width: 100%; } .filtros { flex-direction: column; align-items: stretch; } }
 </style>
 </head>
 <body>
@@ -76,178 +93,238 @@ footer a { color: var(--bkh-oro); text-decoration: none; }
   </div>
 </section>
 <section class="wrap">
+  <div class="filtros" role="group" aria-label="Filtrar catálogo">
+    <div class="filtro-grupo">
+      <div class="etq">Para</div>
+      <div class="chips"><button type="button" class="chip" data-genero="" aria-pressed="true">Todos</button><button type="button" class="chip" data-genero="hombre" aria-pressed="false">Hombre</button><button type="button" class="chip" data-genero="mujer" aria-pressed="false">Mujer</button><button type="button" class="chip" data-genero="unisex" aria-pressed="false">Unisex</button></div>
+    </div>
+    <div class="filtro-grupo">
+      <label class="etq" for="filtro-marca">Marca</label>
+      <select id="filtro-marca"><option value="">Todas las marcas</option><option value="afnan">Afnan (2)</option><option value="armaf">Armaf (10)</option><option value="fragaby">Fragaby (1)</option><option value="fragrance-world">Fragrance World (2)</option><option value="lattafa">Lattafa (8)</option><option value="maison-alhambra">Maison Alhambra (1)</option><option value="rasasi">Rasasi (4)</option></select>
+    </div>
+  </div>
+  <div class="filtros-resumen" aria-live="polite"><span id="filtros-conteo">Mostrando las 28 fragancias</span><button type="button" id="filtros-limpiar" hidden>Quitar filtros</button></div>
   <div class="cat-grid">
-    <a class="cat-item" href="producto/afnan-9pm-1.html">
-  <div class="no">Nº 01</div>
+    <a class="cat-item" href="producto/afnan-9pm-1.html" data-genero="hombre" data-marca="afnan">
+  <div class="fila-sup"><span class="no">Nº 01</span><span class="etq-stock">Últimas 2 unidades</span></div>
   <div class="marca-mini">Afnan</div>
   <h3>9pm</h3>
   <div class="tam">3.4oz EDP Hombre</div>
   <div class="precio">$45</div>
-</a><a class="cat-item" href="producto/afnan-9am-2.html">
-  <div class="no">Nº 02</div>
+</a><a class="cat-item" href="producto/afnan-9am-2.html" data-genero="mujer" data-marca="afnan">
+  <div class="fila-sup"><span class="no">Nº 02</span><span class="etq-stock">Últimas 2 unidades</span></div>
   <div class="marca-mini">Afnan</div>
   <h3>9am</h3>
   <div class="tam">3.4oz EDP Mujer</div>
   <div class="precio">$40</div>
-</a><a class="cat-item" href="producto/armaf-club-de-nuit-intense-3.html">
-  <div class="no">Nº 03</div>
+</a><a class="cat-item" href="producto/armaf-club-de-nuit-intense-3.html" data-genero="hombre" data-marca="armaf">
+  <div class="fila-sup"><span class="no">Nº 03</span><span class="etq-stock">Últimas 3 unidades</span></div>
   <div class="marca-mini">Armaf</div>
   <h3>Club de Nuit Intense</h3>
   <div class="tam">3.6oz EDT Hombre</div>
   <div class="precio">$55</div>
-</a><a class="cat-item" href="producto/armaf-club-de-nuit-4.html">
-  <div class="no">Nº 04</div>
+</a><a class="cat-item" href="producto/armaf-club-de-nuit-4.html" data-genero="mujer" data-marca="armaf">
+  <div class="fila-sup"><span class="no">Nº 04</span><span class="etq-stock">Últimas 2 unidades</span></div>
   <div class="marca-mini">Armaf</div>
   <h3>Club de Nuit</h3>
   <div class="tam">3.6oz EDP Mujer</div>
   <div class="precio">$50</div>
-</a><a class="cat-item" href="producto/armaf-odyssey-mandarin-sky-5.html">
-  <div class="no">Nº 05</div>
+</a><a class="cat-item" href="producto/armaf-odyssey-mandarin-sky-5.html" data-genero="hombre" data-marca="armaf">
+  <div class="fila-sup"><span class="no">Nº 05</span><span class="etq-stock">Últimas 2 unidades</span></div>
   <div class="marca-mini">Armaf</div>
   <h3>Odyssey Mandarin Sky</h3>
   <div class="tam">3.4oz EDP Hombre</div>
   <div class="precio">$45</div>
-</a><a class="cat-item" href="producto/armaf-club-de-nuit-iconic-blue-6.html">
-  <div class="no">Nº 06</div>
+</a><a class="cat-item" href="producto/armaf-club-de-nuit-iconic-blue-6.html" data-genero="hombre" data-marca="armaf">
+  <div class="fila-sup"><span class="no">Nº 06</span><span class="etq-stock">Última unidad</span></div>
   <div class="marca-mini">Armaf</div>
   <h3>Club de Nuit Iconic Blue</h3>
   <div class="tam">3.6oz EDP Hombre</div>
   <div class="precio">$65</div>
-</a><a class="cat-item" href="producto/armaf-club-de-nuit-untold-7.html">
-  <div class="no">Nº 07</div>
+</a><a class="cat-item" href="producto/armaf-club-de-nuit-untold-7.html" data-genero="unisex" data-marca="armaf">
+  <div class="fila-sup"><span class="no">Nº 07</span><span class="etq-stock">Últimas 2 unidades</span></div>
   <div class="marca-mini">Armaf</div>
   <h3>Club de Nuit Untold</h3>
   <div class="tam">3.6oz EDP Unisex</div>
   <div class="precio">$70</div>
-</a><a class="cat-item" href="producto/armaf-club-de-nuit-extrait-8.html">
-  <div class="no">Nº 08</div>
+</a><a class="cat-item" href="producto/armaf-club-de-nuit-extrait-8.html" data-genero="mujer" data-marca="armaf">
+  <div class="fila-sup"><span class="no">Nº 08</span><span class="etq-stock">Últimas 2 unidades</span></div>
   <div class="marca-mini">Armaf</div>
   <h3>Club de Nuit Extrait</h3>
   <div class="tam">70ml Extrait de Parfum Mujer</div>
   <div class="precio">$50</div>
-</a><a class="cat-item" href="producto/armaf-odyssey-mandarin-sky-elixir-9.html">
-  <div class="no">Nº 09</div>
+</a><a class="cat-item" href="producto/armaf-odyssey-mandarin-sky-elixir-9.html" data-genero="hombre" data-marca="armaf">
+  <div class="fila-sup"><span class="no">Nº 09</span><span class="etq-stock">Últimas 2 unidades</span></div>
   <div class="marca-mini">Armaf</div>
   <h3>Odyssey Mandarin Sky Elixir</h3>
   <div class="tam">3.4oz EDP Hombre</div>
   <div class="precio">$50</div>
-</a><a class="cat-item" href="producto/armaf-club-de-nuit-intense-10.html">
-  <div class="no">Nº 10</div>
+</a><a class="cat-item" href="producto/armaf-club-de-nuit-intense-10.html" data-genero="hombre" data-marca="armaf">
+  <div class="fila-sup"><span class="no">Nº 10</span><span class="etq-stock">Últimas 2 unidades</span></div>
   <div class="marca-mini">Armaf</div>
   <h3>Club de Nuit Intense</h3>
-  <div class="tam">Set de viaje (mini + gel + body spray)</div>
+  <div class="tam">Set de viaje (mini + gel + body spray) · Hombre</div>
   <div class="precio">$70</div>
-</a><a class="cat-item" href="producto/armaf-odyssey-candee-11.html">
-  <div class="no">Nº 11</div>
+</a><a class="cat-item" href="producto/armaf-odyssey-candee-11.html" data-genero="mujer" data-marca="armaf">
+  <div class="fila-sup"><span class="no">Nº 11</span><span class="etq-stock">Última unidad</span></div>
   <div class="marca-mini">Armaf</div>
   <h3>Odyssey Candee</h3>
   <div class="tam">Set completo Mujer (EDT + loción + deo + shampoo)</div>
   <div class="precio">$40</div>
-</a><a class="cat-item" href="producto/fragaby-fragaby-2-12.html">
-  <div class="no">Nº 12</div>
+</a><a class="cat-item" href="producto/fragaby-fragaby-2-12.html" data-genero="unisex" data-marca="fragaby">
+  <div class="fila-sup"><span class="no">Nº 12</span><span class="etq-stock">Últimas 2 unidades</span></div>
   <div class="marca-mini">Fragaby</div>
   <h3>Fragaby 2</h3>
-  <div class="tam">100ml EDP</div>
+  <div class="tam">100ml EDP · Unisex</div>
   <div class="precio">$40</div>
-</a><a class="cat-item" href="producto/armaf-club-de-nuit-intense-overdose-13.html">
-  <div class="no">Nº 13</div>
+</a><a class="cat-item" href="producto/armaf-club-de-nuit-intense-overdose-13.html" data-genero="hombre" data-marca="armaf">
+  <div class="fila-sup"><span class="no">Nº 13</span><span class="etq-stock">Últimas 2 unidades</span></div>
   <div class="marca-mini">Armaf</div>
   <h3>Club de Nuit Intense Overdose</h3>
-  <div class="tam">3.4oz Extrait de Parfum</div>
+  <div class="tam">3.4oz Extrait de Parfum · Hombre</div>
   <div class="precio">$85</div>
-</a><a class="cat-item" href="producto/fragrance-world-liquid-brun-14.html">
-  <div class="no">Nº 14</div>
+</a><a class="cat-item" href="producto/fragrance-world-liquid-brun-14.html" data-genero="hombre" data-marca="fragrance-world">
+  <div class="fila-sup"><span class="no">Nº 14</span><span class="etq-stock">Últimas 2 unidades</span></div>
   <div class="marca-mini">Fragrance World</div>
   <h3>Liquid Brun</h3>
-  <div class="tam">100ml EDP (by French Avenue)</div>
+  <div class="tam">100ml EDP (by French Avenue) · Hombre</div>
   <div class="precio">$60</div>
-</a><a class="cat-item" href="producto/fragrance-world-aether-15.html">
-  <div class="no">Nº 15</div>
+</a><a class="cat-item" href="producto/fragrance-world-aether-15.html" data-genero="unisex" data-marca="fragrance-world">
+  <div class="fila-sup"><span class="no">Nº 15</span><span class="etq-stock">Últimas 2 unidades</span></div>
   <div class="marca-mini">Fragrance World</div>
   <h3>Aether</h3>
   <div class="tam">3.4oz EDP Unisex</div>
   <div class="precio">$60</div>
-</a><a class="cat-item" href="producto/lattafa-pride-king-of-arabia-16.html">
-  <div class="no">Nº 16</div>
+</a><a class="cat-item" href="producto/lattafa-pride-king-of-arabia-16.html" data-genero="hombre" data-marca="lattafa">
+  <div class="fila-sup"><span class="no">Nº 16</span><span class="etq-stock">Últimas 2 unidades</span></div>
   <div class="marca-mini">Lattafa</div>
   <h3>Pride King of Arabia</h3>
   <div class="tam">3.4oz EDP Hombre</div>
   <div class="precio">$45</div>
-</a><a class="cat-item" href="producto/lattafa-asad-elixir-17.html">
-  <div class="no">Nº 17</div>
+</a><a class="cat-item" href="producto/lattafa-asad-elixir-17.html" data-genero="unisex" data-marca="lattafa">
+  <div class="fila-sup"><span class="no">Nº 17</span><span class="etq-stock">Últimas 2 unidades</span></div>
   <div class="marca-mini">Lattafa</div>
   <h3>Asad Elixir</h3>
   <div class="tam">3.4oz EDP Unisex</div>
   <div class="precio">$50</div>
-</a><a class="cat-item" href="producto/lattafa-badee-al-oud-noble-blush-18.html">
-  <div class="no">Nº 18</div>
+</a><a class="cat-item" href="producto/lattafa-badee-al-oud-noble-blush-18.html" data-genero="mujer" data-marca="lattafa">
+  <div class="fila-sup"><span class="no">Nº 18</span><span class="etq-stock">Últimas 2 unidades</span></div>
   <div class="marca-mini">Lattafa</div>
   <h3>Badee Al Oud Noble Blush</h3>
-  <div class="tam">Set (100ml EDP + 200ml spray corporal)</div>
+  <div class="tam">Set (100ml EDP + 200ml spray corporal) · Mujer</div>
   <div class="precio">$45</div>
-</a><a class="cat-item" href="producto/lattafa-yara-moi-19.html">
-  <div class="no">Nº 19</div>
+</a><a class="cat-item" href="producto/lattafa-yara-moi-19.html" data-genero="unisex" data-marca="lattafa">
+  <div class="fila-sup"><span class="no">Nº 19</span><span class="etq-stock">Últimas 2 unidades</span></div>
   <div class="marca-mini">Lattafa</div>
   <h3>Yara Moi</h3>
   <div class="tam">3.4oz EDP Unisex</div>
   <div class="precio">$40</div>
-</a><a class="cat-item" href="producto/lattafa-khamrah-qahwa-20.html">
-  <div class="no">Nº 20</div>
+</a><a class="cat-item" href="producto/lattafa-khamrah-qahwa-20.html" data-genero="unisex" data-marca="lattafa">
+  <div class="fila-sup"><span class="no">Nº 20</span><span class="etq-stock">Última unidad</span></div>
   <div class="marca-mini">Lattafa</div>
   <h3>Khamrah Qahwa</h3>
   <div class="tam">3.4oz EDP Unisex</div>
   <div class="precio">$50</div>
-</a><a class="cat-item" href="producto/lattafa-badee-al-oud-noble-blush-21.html">
-  <div class="no">Nº 21</div>
+</a><a class="cat-item" href="producto/lattafa-badee-al-oud-noble-blush-21.html" data-genero="mujer" data-marca="lattafa">
+  <div class="fila-sup"><span class="no">Nº 21</span><span class="etq-stock">Última unidad</span></div>
   <div class="marca-mini">Lattafa</div>
   <h3>Badee Al Oud Noble Blush</h3>
   <div class="tam">3.4oz EDP Mujer</div>
   <div class="precio">$40</div>
-</a><a class="cat-item" href="producto/lattafa-asad-22.html">
-  <div class="no">Nº 22</div>
+</a><a class="cat-item" href="producto/lattafa-asad-22.html" data-genero="hombre" data-marca="lattafa">
+  <div class="fila-sup"><span class="no">Nº 22</span><span class="etq-stock">Últimas 4 unidades</span></div>
   <div class="marca-mini">Lattafa</div>
   <h3>Asad</h3>
   <div class="tam">3.4oz EDP Hombre</div>
   <div class="precio">$40</div>
-</a><a class="cat-item" href="producto/lattafa-yara-23.html">
-  <div class="no">Nº 23</div>
+</a><a class="cat-item" href="producto/lattafa-yara-23.html" data-genero="mujer" data-marca="lattafa">
+  <div class="fila-sup"><span class="no">Nº 23</span><span class="etq-stock">Últimas 2 unidades</span></div>
   <div class="marca-mini">Lattafa</div>
   <h3>Yara</h3>
-  <div class="tam">Set (100ml EDP + 200ml spray corporal)</div>
+  <div class="tam">Set (100ml EDP + 200ml spray corporal) · Mujer</div>
   <div class="precio">$45</div>
-</a><a class="cat-item" href="producto/maison-alhambra-philos-centro-24.html">
-  <div class="no">Nº 24</div>
+</a><a class="cat-item" href="producto/maison-alhambra-philos-centro-24.html" data-genero="unisex" data-marca="maison-alhambra">
+  <div class="fila-sup"><span class="no">Nº 24</span><span class="etq-stock">Últimas 2 unidades</span></div>
   <div class="marca-mini">Maison Alhambra</div>
   <h3>Philos Centro</h3>
   <div class="tam">3.4oz EDP Unisex</div>
   <div class="precio">$20</div>
-</a><a class="cat-item" href="producto/rasasi-shuhrah-25.html">
-  <div class="no">Nº 25</div>
+</a><a class="cat-item" href="producto/rasasi-shuhrah-25.html" data-genero="mujer" data-marca="rasasi">
+  <div class="fila-sup"><span class="no">Nº 25</span><span class="etq-stock">Últimas 2 unidades</span></div>
   <div class="marca-mini">Rasasi</div>
   <h3>Shuhrah</h3>
   <div class="tam">3.0oz EDP Mujer</div>
   <div class="precio">$25</div>
-</a><a class="cat-item" href="producto/rasasi-shuhrah-26.html">
-  <div class="no">Nº 26</div>
+</a><a class="cat-item" href="producto/rasasi-shuhrah-26.html" data-genero="hombre" data-marca="rasasi">
+  <div class="fila-sup"><span class="no">Nº 26</span><span class="etq-stock">Últimas 2 unidades</span></div>
   <div class="marca-mini">Rasasi</div>
   <h3>Shuhrah</h3>
   <div class="tam">3.0oz EDP Hombre</div>
   <div class="precio">$30</div>
-</a><a class="cat-item" href="producto/rasasi-hawas-27.html">
-  <div class="no">Nº 27</div>
+</a><a class="cat-item" href="producto/rasasi-hawas-27.html" data-genero="hombre" data-marca="rasasi">
+  <div class="fila-sup"><span class="no">Nº 27</span><span class="etq-stock">Últimas 2 unidades</span></div>
   <div class="marca-mini">Rasasi</div>
   <h3>Hawas</h3>
   <div class="tam">3.4oz EDP Hombre</div>
   <div class="precio">$55</div>
-</a><a class="cat-item" href="producto/rasasi-hawas-diva-28.html">
-  <div class="no">Nº 28</div>
+</a><a class="cat-item" href="producto/rasasi-hawas-diva-28.html" data-genero="mujer" data-marca="rasasi">
+  <div class="fila-sup"><span class="no">Nº 28</span><span class="etq-stock">Últimas 3 unidades</span></div>
   <div class="marca-mini">Rasasi</div>
   <h3>Hawas Diva</h3>
   <div class="tam">3.4oz EDP Mujer</div>
   <div class="precio">$60</div>
 </a>
   </div>
+  <p class="sin-resultados" id="sin-resultados" hidden>No hay fragancias con esa combinación. Prueba otra marca o escríbenos: te buscamos algo parecido.</p>
 </section>
+<script>
+(function () {
+  var items = Array.prototype.slice.call(document.querySelectorAll('.cat-item'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-genero]'));
+  var selMarca = document.getElementById('filtro-marca');
+  var resumen = document.getElementById('filtros-conteo');
+  var limpiar = document.getElementById('filtros-limpiar');
+  var vacio = document.getElementById('sin-resultados');
+  var estado = { genero: '', marca: '' };
+
+  function leerURL() {
+    var q = new URLSearchParams(location.search);
+    estado.genero = q.get('genero') || '';
+    estado.marca = q.get('marca') || '';
+  }
+  function escribirURL() {
+    var q = new URLSearchParams();
+    if (estado.genero) q.set('genero', estado.genero);
+    if (estado.marca) q.set('marca', estado.marca);
+    var s = q.toString();
+    history.replaceState(null, '', location.pathname + (s ? '?' + s : ''));
+  }
+  function aplicar() {
+    var visibles = 0;
+    items.forEach(function (el) {
+      var ok = (!estado.genero || el.dataset.genero === estado.genero) &&
+               (!estado.marca || el.dataset.marca === estado.marca);
+      el.hidden = !ok;
+      if (ok) visibles++;
+    });
+    chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c.dataset.genero === estado.genero)); });
+    selMarca.value = estado.marca;
+    resumen.textContent = visibles === items.length
+      ? 'Mostrando las ' + items.length + ' fragancias'
+      : 'Mostrando ' + visibles + ' de ' + items.length + ' fragancias';
+    limpiar.hidden = !(estado.genero || estado.marca);
+    vacio.hidden = visibles !== 0;
+  }
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () { estado.genero = c.dataset.genero; escribirURL(); aplicar(); });
+  });
+  selMarca.addEventListener('change', function () { estado.marca = selMarca.value; escribirURL(); aplicar(); });
+  limpiar.addEventListener('click', function () { estado.genero = ''; estado.marca = ''; escribirURL(); aplicar(); });
+  leerURL();
+  if (!Array.prototype.some.call(selMarca.options, function (o) { return o.value === estado.marca; })) estado.marca = '';
+  aplicar();
+})();
+</script>
 <footer>
   <div class="wrap">
     <span>Bakhoor — Perfumería árabe · Caracas y Punto Fijo</span>

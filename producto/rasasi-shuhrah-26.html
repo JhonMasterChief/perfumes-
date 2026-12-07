@@ -52,6 +52,8 @@ nav a:hover { color: var(--bkh-oro-claro); }
 footer { background: var(--bkh-negro); color: rgba(245,237,224,.55); padding: 26px 0; font-size: 13px; }
 footer .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
 footer a { color: var(--bkh-oro); text-decoration: none; }
+.etq-stock { display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--bkh-crema); background: var(--bkh-burdeos); padding: 4px 9px; border-radius: 2px; white-space: nowrap; }
+.etq-stock.agotado { background: var(--bkh-texto-suave); }
 @media (max-width: 760px) { nav { display: none; } .btn-wsp { padding: 9px 16px; font-size: 13px; } footer .wrap { flex-direction: column; text-align: center; } }
 
 .migas { padding: 18px 0; font-size: 13px; color: var(--bkh-texto-suave); }
@@ -62,6 +64,9 @@ footer a { color: var(--bkh-oro); text-decoration: none; }
   display: flex; align-items: center; justify-content: center; overflow: hidden;
   border: 1px solid rgba(201,162,75,.3);
 }
+.img-real { aspect-ratio: 1/1.1; background: var(--bkh-negro); border: 1px solid rgba(201,162,75,.3); overflow: hidden; }
+.img-real img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ficha-info .etq-stock { font-size: 12px; margin-bottom: 14px; }
 .img-placeholder .patron-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .img-placeholder .botella { position: relative; width: 90px; height: 144px; z-index: 2; }
 .img-placeholder .placeholder-nota {
@@ -126,7 +131,8 @@ footer a { color: var(--bkh-oro); text-decoration: none; }
   <span class="placeholder-nota">Foto real disponible al escribirnos</span>
 </div>
     <div class="ficha-info">
-      <div class="marca-mini">Rasasi · Nº 26</div>
+      <div class="marca-mini">Rasasi · Nº 26 · Hombre</div>
+      <span class="etq-stock">Últimas 2 unidades</span>
       <h1>Shuhrah</h1>
       <div class="tam">3.0oz EDP Hombre</div>
       <div class="apodo">Fresco y amaderado</div>
