@@ -61,7 +61,8 @@ FAMILIAS = {
 #    fotos propias; siempre marcada "Imagen referencial". Se carga del CDN de la tienda
 #    oficial de cada casa y, si deja de cargar, la página vuelve sola al marcador.
 # 2b) Imagen del catálogo PDF de Willy (assets/productos/catalogo/<id>.jpg), para las
-#    referencias que ninguna tienda oficial publica. También marcada "Imagen referencial".
+#    referencias que ninguna tienda oficial publica y para los de mujer (pedido de Willy).
+#    Si existe, tiene prioridad sobre img_marca. También marcada "Imagen referencial".
 # 3) Marcador de marca (botella dorada). Nunca una foto genérica.
 FOTOS_DIR = Path(__file__).resolve().parent.parent / "assets" / "productos"
 FOTO_EXTS = (".webp", ".jpg", ".jpeg", ".png")
@@ -87,7 +88,7 @@ for i, p in enumerate(PRODUCTOS, start=1):
                       if (FOTOS_DIR / f"{p['id']}{ext}").exists()), None)
     p["img_marca"] = f"{p['img_marca']}&width={IMG_ANCHO}" if p.get("img_marca") else None
     p["img_cat"] = (f"assets/productos/catalogo/{p['id']}.jpg"
-                    if not p["img_marca"] and (FOTOS_DIR / "catalogo" / f"{p['id']}.jpg").exists() else None)
+                    if (FOTOS_DIR / "catalogo" / f"{p['id']}.jpg").exists() else None)
     p["es_set"] = "set" in (p["tam"] + " " + p["nombre"]).lower()
 
 FAVORITOS = [p["num"] for p in sorted((p for p in PRODUCTOS if p.get("favorito")), key=lambda p: p["favorito"])]
@@ -156,12 +157,12 @@ def foto_tag(p, base, clase_img=""):
     alt = f"{p['marca']} {p['nombre']}"
     if p["foto"]:
         return "real", f'<img src="{base}{p["foto"]}" alt="{esc(alt)} — foto real" loading="lazy">', False
-    if p["img_marca"]:
-        return "", (f'<img src="{p["img_marca"]}" alt="{esc(alt)} — imagen referencial de la marca" '
-                    f'loading="lazy" referrerpolicy="no-referrer" data-ref>'), True
     if p["img_cat"]:
         return "", (f'<img src="{base}{p["img_cat"]}" alt="{esc(alt)} — imagen referencial" '
                     f'loading="lazy" data-ref>'), True
+    if p["img_marca"]:
+        return "", (f'<img src="{p["img_marca"]}" alt="{esc(alt)} — imagen referencial de la marca" '
+                    f'loading="lazy" referrerpolicy="no-referrer" data-ref>'), True
     return "ph", "", False
 
 
@@ -352,7 +353,7 @@ def pagina(base, title, description, canonical, og_type, extra_head, wsp_href, b
 import json
 datos = [dict(slug=p["slug"], tam=p["tam"], marca=p["marca"], marcaSlug=p["marca_slug"], nombre=p["nombre"], precio=p["precio"],
               genero=p["genero"], familia=p["familia"], stock=p["stock"],
-              img=p["foto"] or p["img_marca"] or p["img_cat"],
+              img=p["foto"] or p["img_cat"] or p["img_marca"],
               buscar=" ".join([p["marca"], p["nombre"], p["tam"], p["apodo"], p["notas"], GENEROS[p["genero"]],
                                FAMILIAS[p["familia"]][0], FAMILIAS[p["familia"]][1]]))
          for p in PRODUCTOS]
@@ -386,7 +387,7 @@ vitrina = [POR_ID["lattafa-asad"], POR_ID["lattafa-yara-set"], POR_ID["rasasi-ha
 
 vitrina_html = "".join(
     f'<a href="producto/{p["slug"]}.html" aria-label="{esc(p["marca"] + " " + p["nombre"])}">'
-    f'<img src="{p["img_marca"]}" alt="{esc(p["marca"] + " " + p["nombre"])} — imagen referencial" referrerpolicy="no-referrer" data-ref></a>'
+    f'<img src="{p["img_cat"] or p["img_marca"]}" alt="{esc(p["marca"] + " " + p["nombre"])} — imagen referencial" referrerpolicy="no-referrer" data-ref></a>'
     for p in vitrina)
 
 confianza = [
@@ -720,8 +721,7 @@ for p in PRODUCTOS:
   </section>
 </div>"""
 
-    imagen_ld = (f'{SITE}/{p["foto"]}' if p["foto"] else p["img_marca"]
-                 or (f'{SITE}/{p["img_cat"]}' if p["img_cat"] else None))
+    imagen_ld = (f'{SITE}/{p["foto"]}' if p["foto"] else f'{SITE}/{p["img_cat"]}' if p["img_cat"] else p["img_marca"])
     ld = {
         "@context": "https://schema.org", "@type": "Product",
         "name": f"{p['marca']} {p['nombre']} — {p['tam']}",
