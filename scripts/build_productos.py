@@ -20,6 +20,7 @@ PAGOS = ["Pago Móvil", "Zelle", "Binance (USDT)", "Efectivo en dólares", "Cash
 
 # Temporada: muestra la franja y la sección de regalos de Navidad. Poner False en enero.
 NAVIDAD = True
+NAVIDAD_FECHA = "22/12"  # pide antes de esta fecha para recibir antes de Navidad (confirmar con Willy)
 
 
 def lista_pagos():
@@ -166,18 +167,21 @@ def foto_tag(p, base, clase_img=""):
 
 def tarjeta(p, base):
     clase, img, ref = foto_tag(p, base)
-    nota = '<span class="ref">Imagen referencial</span>' if ref else ""
+    nota = ""  # "Imagen referencial" se muestra en la ficha y en el pie, no en cada tarjeta
+    etq = etiqueta_stock_html(p) or ('<span class="etq-fav">★ Favorito</span>' if p.get("favorito") else
+                                     '<span class="etq-fav regalo">Listo para regalar</span>' if p["es_set"] else "")
     agot = " agotado" if p["stock"] <= 0 else ""
     fam = FAMILIAS[p["familia"]][0]
     return f"""<article class="pcard{agot}" data-slug="{p['slug']}">
   <a class="pcard-link" href="{base}producto/{p['slug']}.html">
-    <div class="pcard-img {clase}">{img}{etiqueta_stock_html(p)}{nota}</div>
+    <div class="pcard-img {clase}">{img}{etq}{nota}</div>
     <div class="pcard-body">
       <div class="pcard-marca">{p['marca']}</div>
       <h3>{p['nombre']}</h3>
       <div class="pcard-tam">{esc(tam_con_genero(p))}</div>
-      <div class="pcard-familia">{fam}</div>
+      <div class="pcard-apodo">{p['apodo']}</div>
       {precio_html(p)}
+      <div class="pcard-cashea">o en cuotas con <b>Cashea</b></div>
       <div class="pcard-entrega">Entrega en <b>Caracas</b> y <b>Punto Fijo</b></div>
     </div>
   </a>
@@ -243,7 +247,7 @@ def header_html(base, wsp_href):
         (f"{base}index.html#como-comprar", "Cómo comprar", ""),
     ]
     sub_html = "".join(f'<a href="{h}"{" class=" + chr(34) + c + chr(34) if c else ""}>{t}</a>' for h, t, c in sub)
-    franja = (f'<a class="franja" href="{base}index.html#navidad">🎁 <b>Kits de Navidad</b><span class="ext"> listos para regalar</span> · Paga en cuotas con <b>Cashea</b></a>'
+    franja = (f'<a class="franja" href="{base}index.html#navidad">🎁 <b>Navidad:</b> pide antes del <b>{NAVIDAD_FECHA}</b><span class="ext"> y recíbelo a tiempo</span> · Cuotas con <b>Cashea</b></a>'
               if NAVIDAD else "")
     return f"""{franja}<header class="top">
   <div class="top-fila">
@@ -434,7 +438,13 @@ navidad_html = f"""
     <div class="navidad-txt">
       <div class="etiqueta">Temporada de regalos</div>
       <h2>Regalos de Navidad</h2>
-      <p>Kits para él, para ella y en pareja, listos para regalar. Dinos tu presupuesto y te armamos el tuyo con perfumes del catálogo. También puedes pagarlo en cuotas con Cashea.</p>
+      <p>El regalo que sí van a usar: un perfume árabe original, listo para regalar. Elige un kit y te lo armamos con perfumes del catálogo según tu presupuesto, en cuotas con Cashea si quieres.</p>
+      <div class="kits">
+        <a href="{wsp_url('Hola Bakhoor, quiero un kit de Navidad PARA ÉL. Mi presupuesto es: ')}" target="_blank" rel="noopener"><b>Para él</b><span>Intensos y amaderados</span></a>
+        <a href="{wsp_url('Hola Bakhoor, quiero un kit de Navidad PARA ELLA. Mi presupuesto es: ')}" target="_blank" rel="noopener"><b>Para ella</b><span>Florales y dulces</span></a>
+        <a href="{wsp_url('Hola Bakhoor, quiero un kit de Navidad EN PAREJA. Mi presupuesto es: ')}" target="_blank" rel="noopener"><b>En pareja</b><span>Uno para cada uno</span></a>
+      </div>
+      <p class="fecha-limite">⏰ Pide antes del <b>{NAVIDAD_FECHA}</b> para recibirlo antes de Navidad.</p>
       <a class="btn-wsp btn-grande" href="{wsp_url('Hola Bakhoor, quiero un kit de Navidad. Mi presupuesto es: ')}" target="_blank" rel="noopener">{ICONO_WSP}Quiero un kit de Navidad</a>
     </div>
     <div class="navidad-sets">{carrusel(todos_sets, "", "Sets para regalar")}</div>
@@ -448,9 +458,12 @@ index_body = f"""<section class="hero">
       <h1>El lujo de Oriente, <em>original</em> y a un mensaje de distancia</h1>
       <p class="sub">Lattafa, Armaf, Rasasi, Afnan y más. Pide hoy, coordina por WhatsApp y recíbelo en Caracas o Punto Fijo. Llévalo en cuotas con Cashea.</p>
       <div class="acciones">
-        <a class="btn-wsp btn-grande" href="{WSP_GENERAL}" target="_blank" rel="noopener">{ICONO_WSP}Escríbenos por WhatsApp</a>
+        <a class="btn-wsp btn-grande" href="{WSP_GENERAL}" target="_blank" rel="noopener">{ICONO_WSP}Pídelo por WhatsApp</a>
         <a class="btn-sec btn-grande" href="catalogo.html">Ver las {len(PRODUCTOS)} fragancias</a>
       </div>
+      <ul class="hero-beneficios">
+        <li>Originales y sellados</li><li>Foto real antes de pagar</li><li>Cuotas con Cashea</li>
+      </ul>
     </div>
     <div class="hero-vitrina" aria-label="Favoritos de la casa">
       <div class="aro"></div>
@@ -544,8 +557,8 @@ index_body = f"""<section class="hero">
 
 <section class="cta-final" id="entregas">
   <div class="wrap">
-    <h2>¿Buscas tu próxima fragancia?</h2>
-    <p>Pide el catálogo completo o pregúntanos por una fragancia específica. Coordinamos la entrega en las dos ciudades.</p>
+    <h2>Dinos qué te gusta y te recomendamos tu próxima fragancia</h2>
+    <p>Sin compromiso: primero confirmamos disponibilidad y te enviamos la foto real de tu pieza. Pagas al confirmar, también en cuotas con Cashea.</p>
     <div class="ciudades"><span>Caracas</span><span>Punto Fijo</span></div>
     <a class="btn-wsp btn-grande" href="{WSP_GENERAL}" target="_blank" rel="noopener">{ICONO_WSP}Escríbenos por WhatsApp</a>
     <div class="pagos" id="pagos">
@@ -684,9 +697,12 @@ for p in PRODUCTOS:
     </div>
     <aside class="buybox" aria-label="Pedir">
       {precio_html(p)}
+      <div class="cashea-ficha">o en cuotas con <b>Cashea</b></div>
       {disp}
+      {'<div class="regalo-ficha">🎁 Listo para regalar</div>' if p["es_set"] else ''}
       <div class="entrega">Entrega en <b>Caracas</b> y <b>Punto Fijo</b>. Coordinamos día y lugar por WhatsApp.</div>
-      <a class="btn-wsp" href="{wsp}" target="_blank" rel="noopener">{ICONO_WSP}Pedir por WhatsApp</a>
+      <a class="btn-wsp" href="{wsp}" target="_blank" rel="noopener">{ICONO_WSP}Pídelo por WhatsApp</a>
+      <p class="sin-compromiso">No pagas nada todavía: primero confirmamos disponibilidad y te enviamos la foto real.</p>
       <button type="button" class="btn-cat" data-agregar="{p['id']}">{ICONO_MAS} Agregar al pedido</button>
       <a class="btn-cat" href="../catalogo.html">Seguir viendo el catálogo</a>
       <p class="pagos"><b>Formas de pago:</b> {lista_pagos()}.</p>
@@ -722,7 +738,7 @@ for p in PRODUCTOS:
                   + json.dumps(ld, ensure_ascii=False, indent=1).replace("</", "<\\/") + "\n</script>")
 
     (PROD_DIR / f"{p['slug']}.html").write_text(pagina(
-        "../", f"{p['marca']} {p['nombre']} — Bakhoor Perfumería Árabe",
+        "../", f"{p['marca']} {p['nombre']} — ${p['precio']} en Caracas y Punto Fijo | Bakhoor",
         f"{p['marca']} {p['nombre']} ({p['tam']}): {p['notas']} ${p['precio']} en Bakhoor, entregas en Caracas y Punto Fijo.",
         f"{SITE}/producto/{p['slug']}.html", "product", product_ld, wsp, body), encoding="utf-8")
 
