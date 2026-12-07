@@ -1,0 +1,185 @@
+{
+  "redirects": [
+    {
+      "source": "/producto/afnan-9pm-1.html",
+      "destination": "/producto/afnan-9pm.html",
+      "permanent": true
+    },
+    {
+      "source": "/producto/afnan-9am-2.html",
+      "destination": "/producto/afnan-9am.html",
+      "permanent": true
+    },
+    {
+      "source": "/producto/armaf-club-de-nuit-intense-3.html",
+      "destination": "/producto/armaf-club-de-nuit-intense-man.html",
+      "permanent": true
+    },
+    {
+      "source": "/producto/armaf-club-de-nuit-4.html",
+      "destination": "/producto/armaf-club-de-nuit-woman.html",
+      "permanent": true
+    },
+    {
+      "source": "/producto/armaf-odyssey-mandarin-sky-5.html",
+      "destination": "/producto/armaf-odyssey-mandarin-sky.html",
+      "permanent": true
+    },
+    {
+      "source": "/producto/armaf-club-de-nuit-iconic-blue-6.html",
+      "destination": "/producto/armaf-club-de-nuit-iconic.html",
+      "permanent": true
+    },
+    {
+      "source": "/producto/armaf-club-de-nuit-untold-7.html",
+      "destination": "/producto/armaf-club-de-nuit-untold.html",
+      "permanent": true
+    },
+    {
+      "source": "/producto/armaf-club-de-nuit-extrait-8.html",
+      "destination": "/producto/armaf-club-de-nuit-woman-extrait.html",
+      "permanent": true
+    },
+    {
+      "source": "/producto/armaf-odyssey-mandarin-sky-elixir-9.html",
+      "destination": "/producto/armaf-odyssey-mandarin-sky-elixir.html",
+      "permanent": true
+    },
+    {
+      "source": "/producto/armaf-club-de-nuit-intense-10.html",
+      "destination": "/producto/armaf-club-de-nuit-intense-set-viaje.html",
+      "permanent": true
+    },
+    {
+      "source": "/producto/armaf-odyssey-candee-11.html",
+      "destination": "/producto/armaf-odyssey-candee-set.html",
+      "permanent": true
+    },
+    {
+      "source": "/producto/fragaby-fragaby-2-12.html",
+      "destination": "/producto/fragaby-2.html",
+      "permanent": true
+    },
+    {
+      "source": "/producto/armaf-club-de-nuit-intense-overdose-13.html",
+      "destination": "/producto/armaf-club-de-nuit-intense-overdose.html",
+      "permanent": true
+    },
+    {
+      "source": "/producto/fragrance-world-liquid-brun-14.html",
+      "destination": "/producto/fragrance-world-liquid-brun.html",
+      "permanent": true
+    },
+    {
+      "source": "/producto/fragrance-world-aether-15.html",
+      "destination": "/producto/fragrance-world-aether.html",
+      "permanent": true
+    },
+    {
+      "source": "/producto/lattafa-pride-king-of-arabia-16.html",
+      "destination": "/producto/lattafa-pride-king-of-arabia.html",
+      "permanent": true
+    },
+    {
+      "source": "/producto/lattafa-asad-elixir-17.html",
+      "destination": "/producto/lattafa-asad-elixir.html",
+      "permanent": true
+    },
+    {
+      "source": "/producto/lattafa-badee-al-oud-noble-blush-18.html",
+      "destination": "/producto/lattafa-badee-al-oud-noble-blush-set.html",
+      "permanent": true
+    },
+    {
+      "source": "/producto/lattafa-yara-moi-19.html",
+      "destination": "/producto/lattafa-yara-moi.html",
+      "permanent": true
+    },
+    {
+      "source": "/producto/lattafa-khamrah-qahwa-20.html",
+      "destination": "/producto/lattafa-khamrah-qahwa.html",
+      "permanent": true
+    },
+    {
+      "source": "/producto/lattafa-badee-al-oud-noble-blush-21.html",
+      "destination": "/producto/lattafa-badee-al-oud-noble-blush.html",
+      "permanent": true
+    },
+    {
+      "source": "/producto/lattafa-asad-22.html",
+      "destination": "/producto/lattafa-asad.html",
+      "permanent": true
+    },
+    {
+      "source": "/producto/lattafa-yara-23.html",
+      "destination": "/producto/lattafa-yara-set.html",
+      "permanent": true
+    },
+    {
+      "source": "/producto/maison-alhambra-philos-centro-24.html",
+      "destination": "/producto/maison-alhambra-philos-centro.html",
+      "permanent": true
+    },
+    {
+      "source": "/producto/rasasi-shuhrah-25.html",
+      "destination": "/producto/rasasi-shuhrah-mujer.html",
+      "permanent": true
+    },
+    {
+      "source": "/producto/rasasi-shuhrah-26.html",
+      "destination": "/producto/rasasi-shuhrah-hombre.html",
+      "permanent": true
+    },
+    {
+      "source": "/producto/rasasi-hawas-27.html",
+      "destination": "/producto/rasasi-hawas.html",
+      "permanent": true
+    },
+    {
+      "source": "/producto/rasasi-hawas-diva-28.html",
+      "destination": "/producto/rasasi-hawas-diva.html",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    },
+    {
+      "source": "/assets/img/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(bakhoor\\.css|bakhoor\\.js|productos\\.js)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    }
+  ]
+}

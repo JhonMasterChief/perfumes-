@@ -199,3 +199,90 @@
   leerURL();
   aplicar();
 })();
+
+/* ---------- Pedido con varios perfumes (un solo mensaje de WhatsApp) ----------
+   Se guarda en el navegador (localStorage); no hay carrito ni pago en la web. */
+(function () {
+  var BASE = document.documentElement.getAttribute("data-base") || "";
+  var PRODUCTOS = window.BKH_PRODUCTOS || [];
+  var porSlug = {};
+  PRODUCTOS.forEach(function (p) { porSlug[p.slug] = p; });
+  var CLAVE = "bkh-pedido";
+  var panel = document.getElementById("pedido");
+  if (!panel) return;
+  var lista = panel.querySelector(".pedido-lista");
+  var enviar = panel.querySelector(".pedido-enviar");
+  var flotante = document.querySelector(".pedido-flotante");
+  var WSP = enviar.getAttribute("href").split("?")[0];
+  var ultimoFoco = null;
+
+  function leer() {
+    try { return (JSON.parse(localStorage.getItem(CLAVE)) || []).filter(function (x) { return porSlug[x.s] && x.c > 0; }); }
+    catch (e) { return []; }
+  }
+  function guardar(items) { try { localStorage.setItem(CLAVE, JSON.stringify(items)); } catch (e) {} pintar(); }
+  function total(items) { return items.reduce(function (t, x) { return t + porSlug[x.s].precio * x.c; }, 0); }
+  function unidades(items) { return items.reduce(function (t, x) { return t + x.c; }, 0); }
+
+  function pintar() {
+    var items = leer();
+    var n = unidades(items), t = total(items);
+    document.querySelectorAll(".pedido-n").forEach(function (b) { b.textContent = n; b.hidden = n === 0; });
+    document.querySelectorAll(".pedido-total").forEach(function (b) { b.textContent = n ? "$" + t : ""; });
+    if (flotante) flotante.hidden = n === 0;
+    panel.classList.toggle("vacio", n === 0);
+    lista.innerHTML = items.map(function (x) {
+      var p = porSlug[x.s];
+      return '<li><a href="' + BASE + 'producto/' + p.slug + '.html"><small>' + p.marca + '</small>' + p.nombre + '</a>' +
+        '<div class="cant"><button type="button" data-menos="' + p.slug + '" aria-label="Quitar uno">−</button><span>' + x.c +
+        '</span><button type="button" data-mas="' + p.slug + '" aria-label="Agregar uno">+</button></div>' +
+        '<b>$' + p.precio * x.c + '</b></li>';
+    }).join("");
+    var lineas = items.map(function (x) {
+      var p = porSlug[x.s];
+      return "• " + (x.c > 1 ? x.c + " x " : "") + p.marca + " " + p.nombre + " (" + p.tam + "), $" + p.precio * x.c;
+    });
+    var texto = "Hola Bakhoor, quiero hacer este pedido:\n" + lineas.join("\n") + "\nTotal: $" + t + ". ¿Están disponibles?";
+    enviar.setAttribute("href", WSP + "?text=" + encodeURIComponent(texto));
+    document.querySelectorAll("[data-agregar]").forEach(function (b) {
+      var en = items.some(function (x) { return x.s === b.getAttribute("data-agregar"); });
+      b.classList.toggle("en-pedido", en);
+    });
+  }
+  function cambiar(slug, d) {
+    var items = leer(), it = items.filter(function (x) { return x.s === slug; })[0];
+    if (it) it.c += d; else if (d > 0) items.push({ s: slug, c: 1 });
+    guardar(items.filter(function (x) { return x.c > 0; }));
+  }
+  function avisar(btn, p) {
+    var t = document.createElement("div");
+    t.className = "aviso-pedido"; t.setAttribute("role", "status");
+    t.innerHTML = "<span>✓ Agregado al pedido</span><button type='button'>Ver pedido</button>";
+    t.querySelector("button").addEventListener("click", abrir);
+    document.body.appendChild(t);
+    setTimeout(function () { t.classList.add("sale"); }, 2600);
+    setTimeout(function () { t.remove(); }, 3100);
+  }
+  function abrir() {
+    ultimoFoco = document.activeElement;
+    document.querySelectorAll(".aviso-pedido").forEach(function (x) { x.remove(); });
+    panel.hidden = false; document.body.classList.add("con-panel");
+    panel.querySelector(".cerrar-pedido").focus();
+  }
+  function cerrar() {
+    panel.hidden = true; document.body.classList.remove("con-panel");
+    if (ultimoFoco) ultimoFoco.focus();
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-agregar]");
+    if (b) { e.preventDefault(); cambiar(b.getAttribute("data-agregar"), 1); avisar(b, porSlug[b.getAttribute("data-agregar")]); return; }
+    if (e.target.closest(".abrir-pedido")) { abrir(); return; }
+    if (e.target.closest(".cerrar-pedido") || e.target === panel) { cerrar(); return; }
+    var m = e.target.closest("[data-mas]"); if (m) { cambiar(m.getAttribute("data-mas"), 1); return; }
+    var n = e.target.closest("[data-menos]"); if (n) { cambiar(n.getAttribute("data-menos"), -1); return; }
+    if (e.target.closest(".pedido-vaciar")) { guardar([]); }
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) cerrar(); });
+  window.addEventListener("storage", pintar);
+  pintar();
+})();
