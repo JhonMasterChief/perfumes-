@@ -12,6 +12,8 @@ Este documento es el contexto que debe leer cualquier automatización de Claude 
 ## Guardrails — no negociables
 - **Nunca** subir a un repo (público o privado) documentos con datos personales/financieros reales (facturas, números de teléfono personales, direcciones) — hoy no hay ninguno en esta carpeta, pero si en algún momento se guarda uno acá, debe ir al `.gitignore`.
 - **Nunca** inventar fotos de producto — mientras no haya fotos reales de las botellas, la landing y los posts se quedan en texto/diseño (ver regla ya existente en `identidad_marca.md`).
+  - Actualización 07/12/2026 (decisión de Willy): mientras no haya fotos propias, la web muestra la **foto oficial de cada marca** (tiendas oficiales de Lattafa, Armaf, Afnan y Rasasi), siempre marcada como "Imagen referencial". Lista en `IMG_MARCA` de `scripts/build_productos.py`. Una foto propia en `assets/productos/<slug>.jpg` tiene prioridad. Las imágenes de `assets/img/` son decorativas (generadas con `scripts/generar_imagenes.py`), nunca de producto.
+  - `index.html` ya no se edita a mano: lo genera `scripts/build_productos.py` junto con el catálogo y las fichas.
 - **El repo ya está conectado a Vercel: un `git push` a `main` = deploy automático a producción.** Confirmar con el usuario ANTES de cada `git push` a este repo (ya no después) — no hay un paso de deploy separado que confirmar. Crear/borrar un proyecto de Vercel o aprovisionar Supabase también requiere confirmación explícita — son acciones sobre cuentas reales, no gratis de deshacer.
 - **Nunca** cambiar paleta, tipografía o tono de marca sin que el usuario lo pida expresamente.
 
