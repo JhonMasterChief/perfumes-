@@ -68,7 +68,16 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
 footer a { color: var(--bkh-oro); text-decoration: none; }
 .etq-stock { display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--bkh-crema); background: var(--bkh-burdeos); padding: 4px 9px; border-radius: 2px; white-space: nowrap; }
 .etq-stock.agotado { background: var(--bkh-texto-suave); }
-@media (max-width: 760px) { nav { display: none; } .btn-wsp { padding: 9px 16px; font-size: 13px; } footer .wrap { flex-direction: column; text-align: center; } }
+.wsp-flotante { display: none; }
+@media (max-width: 760px) {
+  nav { display: none; } .btn-wsp { padding: 9px 16px; font-size: 13px; } footer .wrap { flex-direction: column; text-align: center; }
+  .wsp-flotante { display: flex; align-items: center; justify-content: center; position: fixed; right: 18px; bottom: 18px; z-index: 50;
+    width: 58px; height: 58px; border-radius: 50%; background: var(--bkh-oro); color: var(--bkh-negro);
+    box-shadow: 0 6px 18px rgba(11,11,13,.35); border: 1px solid var(--bkh-oro-claro); text-decoration: none; }
+  .wsp-flotante:active { background: var(--bkh-oro-claro); }
+  .wsp-flotante svg { width: 28px; height: 28px; }
+  footer { padding-bottom: 90px; }
+}
 
 .migas { padding: 18px 0; font-size: 13px; color: var(--bkh-texto-suave); }
 .migas a { color: var(--bkh-burdeos); text-decoration: none; }
@@ -117,7 +126,7 @@ footer a { color: var(--bkh-oro); text-decoration: none; }
       <a href="../catalogo.html">Catálogo</a>
       <a href="../index.html#zonas">Zonas de entrega</a>
     </nav>
-    <a class="btn-wsp" href="https://wa.me/584141462030?text=Hola%20Bakhoor%2C%20quiero%20el%20Armaf%20Odyssey%20Mandarin%20Sky%20Elixir" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+    <a class="btn-wsp" href="https://wa.me/584246969440?text=Hola%20Bakhoor%2C%20me%20interesa%20el%20Armaf%20Odyssey%20Mandarin%20Sky%20Elixir%2C%203.4oz%20EDP%20Hombre%2C%20de%20%2450.%20%C2%BFEst%C3%A1%20disponible%3F" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
   </div>
 </header>
 <div class="wrap">
@@ -154,7 +163,7 @@ footer a { color: var(--bkh-oro); text-decoration: none; }
       <div class="apodo">Versión concentrada</div>
       <p class="notas">La versión elixir del Mandarin Sky original: más concentrada e intensa.</p>
       <div class="precio">$50</div>
-      <a class="btn-wsp" href="https://wa.me/584141462030?text=Hola%20Bakhoor%2C%20quiero%20el%20Armaf%20Odyssey%20Mandarin%20Sky%20Elixir%20%283.4oz%20EDP%20Hombre%29" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+      <a class="btn-wsp" href="https://wa.me/584246969440?text=Hola%20Bakhoor%2C%20me%20interesa%20el%20Armaf%20Odyssey%20Mandarin%20Sky%20Elixir%2C%203.4oz%20EDP%20Hombre%2C%20de%20%2450.%20%C2%BFEst%C3%A1%20disponible%3F" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
       <p class="pagos"><strong>Formas de pago:</strong> Pago Móvil · Zelle · Binance (USDT) · Efectivo en dólares.</p>
       <p class="tasa-bcv-nota"></p>
     </div>
@@ -179,9 +188,15 @@ footer a { color: var(--bkh-oro); text-decoration: none; }
 <footer>
   <div class="wrap">
     <span>Bakhoor — Perfumería árabe · Caracas y Punto Fijo</span>
-    <a href="https://wa.me/584141462030" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="https://wa.me/584246969440?text=Hola%20Bakhoor%2C%20me%20interesa%20el%20Armaf%20Odyssey%20Mandarin%20Sky%20Elixir%2C%203.4oz%20EDP%20Hombre%2C%20de%20%2450.%20%C2%BFEst%C3%A1%20disponible%3F" target="_blank" rel="noopener">WhatsApp</a>
   </div>
 </footer>
+<a class="wsp-flotante" href="https://wa.me/584246969440?text=Hola%20Bakhoor%2C%20me%20interesa%20el%20Armaf%20Odyssey%20Mandarin%20Sky%20Elixir%2C%203.4oz%20EDP%20Hombre%2C%20de%20%2450.%20%C2%BFEst%C3%A1%20disponible%3F" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.1L4 20Z"/>
+    <path d="M9.2 9.1c.2 2.3 2.4 4.6 4.8 5 .5.1 1.4-.6 1.5-1.1l-1.6-.9-.8.8c-.9-.4-1.7-1.2-2.1-2.1l.8-.8-.8-1.6c-.5 0-1.8.3-1.8.7Z"/>
+  </svg>
+</a>
 <script src="../assets/precio-bs.js" data-base="../" defer></script>
 </body>
 </html>
