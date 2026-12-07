@@ -73,4 +73,4 @@ Ya hay agentes relevantes instalados en este entorno (`seo-specialist`, `ui-desi
 5. [ ] (Cuando haga falta) Aprovisionar Supabase vía Vercel Marketplace para catálogo/leads.
 6. [ ] Confirmar número de WhatsApp real y actualizarlo en `index.html` (sigue siendo el de la factura de Shoppex).
 7. [ ] Sumar fotos reales de producto en cuanto lleguen.
-8. [ ] Dominio propio (opcional) — hoy vive en `bakhoor-ruby.vercel.app`, el `canonical`/`og:image` del HTML todavía apuntan al placeholder `bakhoor.ve`.
+8. [ ] Dominio propio (opcional) — hoy vive en `bakhoor-ruby.vercel.app`, `canonical`, `og:image` y sitemap ya apuntan ahí (07/12/2026). Si se compra dominio, cambiar `SITE` en `scripts/build_productos.py` y las URLs de `index.html`, `sitemap.xml` y `robots.txt`.

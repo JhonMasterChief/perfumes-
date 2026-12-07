@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bakhoor.ve/sitemap.xml
+Sitemap: https://bakhoor-ruby.vercel.app/sitemap.xml
