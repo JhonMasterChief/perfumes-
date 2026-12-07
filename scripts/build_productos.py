@@ -9,7 +9,9 @@ OUT = Path(__file__).resolve().parent.parent  # raíz del repo (donde vive index
 PROD_DIR = OUT / "producto"
 PROD_DIR.mkdir(parents=True, exist_ok=True)
 
-WHATSAPP = "584141462030"
+# Número de WhatsApp de ventas (formato internacional, sin "+" ni espacios).
+# Cambiarlo aquí y en index.html (busca "wa.me/") y volver a correr este script.
+WHATSAPP = "584246969440"
 # Dominio público del sitio. Si se compra un dominio propio, cambiar solo esta línea
 # (y las mismas URLs en index.html, sitemap.xml y robots.txt).
 SITE = "https://bakhoor-ruby.vercel.app"
@@ -161,7 +163,16 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
 footer a { color: var(--bkh-oro); text-decoration: none; }
 .etq-stock { display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--bkh-crema); background: var(--bkh-burdeos); padding: 4px 9px; border-radius: 2px; white-space: nowrap; }
 .etq-stock.agotado { background: var(--bkh-texto-suave); }
-@media (max-width: 760px) { nav { display: none; } .btn-wsp { padding: 9px 16px; font-size: 13px; } footer .wrap { flex-direction: column; text-align: center; } }
+.wsp-flotante { display: none; }
+@media (max-width: 760px) {
+  nav { display: none; } .btn-wsp { padding: 9px 16px; font-size: 13px; } footer .wrap { flex-direction: column; text-align: center; }
+  .wsp-flotante { display: flex; align-items: center; justify-content: center; position: fixed; right: 18px; bottom: 18px; z-index: 50;
+    width: 58px; height: 58px; border-radius: 50%; background: var(--bkh-oro); color: var(--bkh-negro);
+    box-shadow: 0 6px 18px rgba(11,11,13,.35); border: 1px solid var(--bkh-oro-claro); text-decoration: none; }
+  .wsp-flotante:active { background: var(--bkh-oro-claro); }
+  .wsp-flotante svg { width: 28px; height: 28px; }
+  footer { padding-bottom: 90px; }
+}
 """
 
 HEAD_COMUN = """<link rel="preconnect" href="https://fonts.googleapis.com">
@@ -189,9 +200,15 @@ HEADER_HTML = """<header>
 FOOTER_HTML = """<footer>
   <div class="wrap">
     <span>Bakhoor — Perfumería árabe · Caracas y Punto Fijo</span>
-    <a href="https://wa.me/{wsp}" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="https://wa.me/{wsp}?text={wsp_texto}" target="_blank" rel="noopener">WhatsApp</a>
   </div>
-</footer>"""
+</footer>
+<a class="wsp-flotante" href="https://wa.me/{wsp}?text={wsp_texto}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.1L4 20Z"/>
+    <path d="M9.2 9.1c.2 2.3 2.4 4.6 4.8 5 .5.1 1.4-.6 1.5-1.1l-1.6-.9-.8.8c-.9-.4-1.7-1.2-2.1-2.1l.8-.8-.8-1.6c-.5 0-1.8.3-1.8.7Z"/>
+  </svg>
+</a>"""
 
 # Ícono de botella (línea, mismo lenguaje de marca) + patrón geométrico de fondo,
 # como marcador de producto -- nunca una foto genérica haciéndose pasar por la pieza real.
@@ -435,7 +452,7 @@ catalogo_html = PAGE_TMPL.format(
     css_comun=CSS_COMUN, css_extra=CATALOGO_CSS,
     header=HEADER_HTML.format(base="", wsp=WHATSAPP, wsp_texto=wsp_link("Hola Bakhoor, quiero ver el catálogo completo")),
     body=catalogo_body,
-    footer=FOOTER_HTML.format(wsp=WHATSAPP),
+    footer=FOOTER_HTML.format(wsp=WHATSAPP, wsp_texto=wsp_link("Hola Bakhoor, quiero ver el catálogo completo")),
 )
 (OUT / "catalogo.html").write_text(catalogo_html, encoding="utf-8")
 
@@ -452,7 +469,8 @@ for p in PRODUCTOS:
       <div class="precio">${r['precio']}</div>
     </a>""" for r in relacionados)
 
-    wsp_texto = wsp_link(f"Hola Bakhoor, quiero el {p['marca']} {p['nombre']} ({p['tam']})")
+    # Mensaje que llega escrito al abrir WhatsApp desde la ficha: perfume, presentación y precio.
+    wsp_texto = wsp_link(f"Hola Bakhoor, me interesa el {p['marca']} {p['nombre']}, {p['tam']}, de ${p['precio']}. ¿Está disponible?")
 
     body = f"""<div class="wrap">
   <div class="migas"><a href="../index.html">Inicio</a> / <a href="../catalogo.html">Catálogo</a> / {p['marca']} {p['nombre']}</div>
@@ -503,9 +521,9 @@ for p in PRODUCTOS:
         base="../",
         head_comun=HEAD_COMUN.format(base="../"),
         css_comun=CSS_COMUN, css_extra=PRODUCTO_CSS,
-        header=HEADER_HTML.format(base="../", wsp=WHATSAPP, wsp_texto=wsp_link(f"Hola Bakhoor, quiero el {p['marca']} {p['nombre']}")),
+        header=HEADER_HTML.format(base="../", wsp=WHATSAPP, wsp_texto=wsp_texto),
         body=body,
-        footer=FOOTER_HTML.format(wsp=WHATSAPP),
+        footer=FOOTER_HTML.format(wsp=WHATSAPP, wsp_texto=wsp_texto),
     )
     (PROD_DIR / f"{p['slug']}.html").write_text(page, encoding="utf-8")
 

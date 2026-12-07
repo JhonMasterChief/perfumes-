@@ -230,6 +230,15 @@
     .zonas .ciudades-grid { flex-direction: column; gap: 10px; }
     footer .wrap { flex-direction: column; text-align: center; }
   }
+  .wsp-flotante { display: none; }
+  @media (max-width: 760px) {
+    .wsp-flotante { display: flex; align-items: center; justify-content: center; position: fixed; right: 18px; bottom: 18px; z-index: 50;
+      width: 58px; height: 58px; border-radius: 50%; background: var(--bkh-oro); color: var(--bkh-negro);
+      box-shadow: 0 6px 18px rgba(11,11,13,.35); border: 1px solid var(--bkh-oro-claro); text-decoration: none; }
+    .wsp-flotante:active { background: var(--bkh-oro-claro); }
+    .wsp-flotante svg { width: 28px; height: 28px; }
+    footer { padding-bottom: 90px; }
+  }
 </style>
 </head>
 <body>
@@ -246,7 +255,7 @@
         <a href="catalogo.html">Catálogo</a>
         <a href="#zonas">Zonas de entrega</a>
       </nav>
-      <a class="btn-wsp" href="https://wa.me/584141462030?text=Hola%20Bakhoor%2C%20quiero%20ver%20el%20cat%C3%A1logo%20de%20perfumes" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+      <a class="btn-wsp" href="https://wa.me/584246969440?text=Hola%20Bakhoor%2C%20quiero%20ver%20el%20cat%C3%A1logo%20de%20perfumes" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
     </div>
   </header>
 
@@ -256,7 +265,7 @@
         <div class="kicker">Perfumería árabe</div>
         <h1>Fragancias árabes originales, compradas directo al mayorista</h1>
         <p class="sub">Afnan, Armaf, Lattafa, Rasasi y más — sin intermediarios que suban el precio ni escondan de dónde viene la pieza.</p>
-        <a class="btn-wsp" href="https://wa.me/584141462030?text=Hola%20Bakhoor%2C%20quiero%20ver%20el%20cat%C3%A1logo%20de%20perfumes" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+        <a class="btn-wsp" href="https://wa.me/584246969440?text=Hola%20Bakhoor%2C%20quiero%20ver%20el%20cat%C3%A1logo%20de%20perfumes" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
         <div class="ciudades">Entregas en Caracas y Punto Fijo</div>
       </div>
       <div class="hero-visual" aria-hidden="true">
@@ -355,8 +364,8 @@
           <div class="no">Nº 02</div>
           <div class="marca-mini">Lattafa</div>
           <h3>Yara</h3>
-          <p class="notas">Floral-gourmand: vainilla y frutas blancas, con un fondo cálido de almendra. La referencia femenina que más se repite en los pedidos.</p>
-          <div class="precio">$40</div>
+          <p class="notas">Floral-gourmand: vainilla y frutas blancas, con un fondo cálido de almendra. La referencia femenina que más se repite en los pedidos. Set: 100ml EDP + spray corporal.</p>
+          <div class="precio">$45</div>
         </a>
         <a class="card" href="producto/armaf-club-de-nuit-intense-3.html">
           <div class="no">Nº 03</div>
@@ -385,17 +394,25 @@
     <div class="wrap">
       <h2>¿Buscas tu próxima fragancia?</h2>
       <p>Pide el catálogo completo o pregúntanos por una fragancia específica.</p>
-      <a class="btn-wsp" href="https://wa.me/584141462030?text=Hola%20Bakhoor%2C%20quiero%20ver%20el%20cat%C3%A1logo%20de%20perfumes" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+      <a class="btn-wsp" href="https://wa.me/584246969440?text=Hola%20Bakhoor%2C%20quiero%20ver%20el%20cat%C3%A1logo%20de%20perfumes" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
     </div>
   </section>
 
   <footer>
     <div class="wrap">
       <span>Bakhoor — Perfumería árabe · Caracas y Punto Fijo</span>
-      <a href="https://wa.me/584141462030" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://wa.me/584246969440" target="_blank" rel="noopener">WhatsApp</a>
     </div>
   </footer>
 
   <script src="assets/precio-bs.js" defer></script>
+
+  <a class="wsp-flotante" href="https://wa.me/584246969440?text=Hola%20Bakhoor%2C%20quiero%20ver%20el%20cat%C3%A1logo%20de%20perfumes" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.1L4 20Z"/>
+    <path d="M9.2 9.1c.2 2.3 2.4 4.6 4.8 5 .5.1 1.4-.6 1.5-1.1l-1.6-.9-.8.8c-.9-.4-1.7-1.2-2.1-2.1l.8-.8-.8-1.6c-.5 0-1.8.3-1.8.7Z"/>
+  </svg>
+  </a>
+
 </body>
 </html>
