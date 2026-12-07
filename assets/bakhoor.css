@@ -533,3 +533,26 @@ body.con-panel { overflow: hidden; }
   .franja .ext { display: none; }
   .navidad .carrusel .pista { grid-auto-columns: 62%; }
 }
+
+/* ---------- Ganchos de venta ---------- */
+.pcard-apodo { font-family: 'Playfair Display', serif; font-style: italic; font-size: 13.5px; color: var(--bkh-burdeos); margin-top: 2px; }
+.pcard-cashea, .cashea-ficha { font-size: 12px; color: var(--bkh-verde); font-weight: 600; margin-top: -2px; }
+.cashea-ficha { font-size: 13.5px; margin: 2px 0 4px; }
+.etq-fav { position: absolute; top: 8px; left: 8px; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--bkh-azul); background: var(--bkh-oro-claro); padding: 4px 9px; border-radius: 4px; }
+.etq-fav.regalo { background: var(--bkh-azul); color: var(--bkh-oro-claro); }
+.hero-beneficios { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: rgba(248,244,236,.9); }
+.hero-beneficios li::before { content: "✓"; color: var(--bkh-oro); font-weight: 700; margin-right: 6px; }
+.navidad .kits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 14px; }
+.navidad .kits a { display: block; text-decoration: none; border: 1px solid rgba(240,207,122,.45); border-radius: 8px; padding: 10px 12px; color: var(--bkh-crema); background: rgba(255,255,255,.04); }
+.navidad .kits a:hover { border-color: var(--bkh-oro-claro); background: rgba(240,207,122,.08); }
+.navidad .kits b { display: block; color: var(--bkh-oro-claro); font-size: 15px; }
+.navidad .kits span { font-size: 12px; color: rgba(248,244,236,.75); }
+.navidad .fecha-limite { font-size: 14px; margin: 0 0 16px; color: var(--bkh-crema); }
+.navidad .fecha-limite b { color: var(--bkh-oro-claro); }
+.buybox .sin-compromiso { font-size: 12.5px; color: var(--bkh-texto-suave); margin: 6px 0 10px; text-align: center; }
+.regalo-ficha { font-size: 13px; font-weight: 600; color: var(--bkh-burdeos); margin: 4px 0; }
+@media (max-width: 600px) {
+  .hero-beneficios { font-size: 13px; gap: 6px 12px; margin-top: 16px; }
+  .navidad .kits { grid-template-columns: 1fr; }
+  .pcard-apodo { font-size: 12.5px; }
+}
