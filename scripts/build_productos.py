@@ -4,7 +4,7 @@
 comportamiento en assets/bakhoor.js.
 
 Fotos: 1) foto real propia en assets/productos/<slug>.jpg si existe; 2) si no, la foto
-oficial de la marca (IMG_MARCA), marcada siempre como "Imagen referencial"; 3) si no hay
+oficial de la marca (img_marca en data/productos.json), marcada siempre como "Imagen referencial"; 3) si no hay
 ninguna, el marcador de marca (botella dorada). Nunca una foto genérica."""
 import re
 from pathlib import Path
@@ -28,84 +28,21 @@ def lista_pagos():
 SITE = "https://bakhoor-ruby.vercel.app"
 OG_IMAGE = f"{SITE}/og-image.png"
 
-# --- Stock ---
-# `stock` de cada producto = unidades disponibles. Arrancó con las cantidades de la
-# factura Shoppex #5678030; actualizarlo a mano cada vez que se venda una pieza y
-# volver a correr este script. Con stock entre 1 y ULTIMAS_UNIDADES_MAX se muestra la
-# etiqueta "Últimas unidades"; con 0 se muestra "Agotado".
-ULTIMAS_UNIDADES_MAX = 2  # con 1-2 unidades; con más no se muestra etiqueta
+# --- Productos ---
+# Los productos viven en data/productos.json (no en este script). Campos:
+#   id        dirección fija de la ficha (producto/<id>.html). NUNCA cambiarla: rompe enlaces.
+#   antiguo   dirección vieja (con número de posición); vercel.json la redirige a la nueva.
+#   stock     unidades disponibles. Con 1 a ULTIMAS_UNIDADES_MAX sale "Últimas unidades"; con 0, "Agotado".
+#   genero    hombre | mujer | unisex      familia  clave de FAMILIAS
+#   img_marca foto oficial de la marca (imagen referencial) o null
+#   favorito  posición en "Favoritos de la casa" (1 = primero) o null
+# Para agregar un perfume: copiar un bloque en el JSON con un id nuevo y correr este script.
+import json
+DATA = Path(__file__).resolve().parent.parent / "data" / "productos.json"
+PRODUCTOS = json.loads(DATA.read_text(encoding="utf-8"))
+ULTIMAS_UNIDADES_MAX = 1  # con 2 en casi todo el catálogo, "últimas" solo se muestra con la última pieza
 
-# --- Género ---
 GENEROS = {"hombre": "Hombre", "mujer": "Mujer", "unisex": "Unisex"}
-
-# --- Fotos reales ---
-# Para publicar la foto real de un producto, guardarla en assets/productos/ con el
-# mismo nombre que su página (ej. assets/productos/lattafa-asad-22.jpg). Si no hay
-# foto se sigue usando el marcador de marca; nunca una foto genérica.
-FOTOS_DIR = Path(__file__).resolve().parent.parent / "assets" / "productos"
-FOTO_EXTS = (".webp", ".jpg", ".jpeg", ".png")
-
-PRODUCTOS = [
-    dict(stock=2, genero="hombre", marca="Afnan", nombre="9pm", tam="3.4oz EDP Hombre", precio=45, apodo="El nocturno intenso",
-         notas="Oriental amaderado: canela y frutas rojas de salida, oud y vainilla de fondo."),
-    dict(stock=2, genero="mujer", marca="Afnan", nombre="9am", tam="3.4oz EDP Mujer", precio=40, apodo="El fresco de día",
-         notas="Floral afrutado: bergamota y pera, con un fondo cálido de sándalo."),
-    dict(stock=3, genero="hombre", marca="Armaf", nombre="Club de Nuit Intense", tam="3.6oz EDT Hombre", precio=55, apodo="El clásico de la casa",
-         notas="Afrutado-especiado: piña y manzana de salida, abedul ahumado de fondo."),
-    dict(stock=2, genero="mujer", marca="Armaf", nombre="Club de Nuit", tam="3.6oz EDP Mujer", precio=50, apodo="Su versión femenina",
-         notas="Floral-frutal con un fondo amaderado suave — la versión femenina de la línea insignia."),
-    dict(stock=2, genero="hombre", marca="Armaf", nombre="Odyssey Mandarin Sky", tam="3.4oz EDP Hombre", precio=45, apodo="Cítrico y fresco",
-         notas="Cítrico-amaderado: mandarina fresca con fondo de cedro y almizcle."),
-    dict(stock=1, genero="hombre", marca="Armaf", nombre="Club de Nuit Iconic Blue", tam="3.6oz EDP Hombre", precio=65, apodo="El acuático",
-         notas="Acuático-aromático: notas marinas frescas sobre un fondo amaderado limpio."),
-    dict(stock=2, genero="unisex", marca="Armaf", nombre="Club de Nuit Untold", tam="3.6oz EDP Unisex", precio=70, apodo="El más intenso",
-         notas="Especiado-ambarado — la versión más intensa y unisex de la familia Club de Nuit."),
-    dict(stock=2, genero="mujer", marca="Armaf", nombre="Club de Nuit Extrait", tam="70ml Extrait de Parfum Mujer", precio=50, apodo="Máxima duración",
-         notas="Concentración extrait de la línea Club de Nuit — mayor duración y proyección."),
-    dict(stock=2, genero="hombre", marca="Armaf", nombre="Odyssey Mandarin Sky Elixir", tam="3.4oz EDP Hombre", precio=50, apodo="Versión concentrada",
-         notas="La versión elixir del Mandarin Sky original: más concentrada e intensa."),
-    dict(stock=2, genero="hombre", marca="Armaf", nombre="Club de Nuit Intense", tam="Set de viaje (mini + gel + body spray)", precio=70, apodo="Para llevar a todos lados",
-         notas="El Club de Nuit Intense en formato de viaje completo."),
-    dict(stock=1, genero="mujer", marca="Armaf", nombre="Odyssey Candee", tam="Set completo Mujer (EDT + loción + deo + shampoo)", precio=40, apodo="El dulce completo",
-         notas="Gourmand dulce: notas de caramelo y frutas blancas, set de cuidado completo."),
-    dict(stock=2, genero="unisex", marca="Fragaby", nombre="Fragaby 2", tam="100ml EDP", precio=40, apodo="El económico de firma",
-         notas="Amaderado especiado de firma propia — alternativa económica de proyección duradera."),
-    dict(stock=2, genero="hombre", marca="Armaf", nombre="Club de Nuit Intense Overdose", tam="3.4oz Extrait de Parfum", precio=85, apodo="El más fuerte de todos",
-         notas="La versión más concentrada e intensa de toda la familia Club de Nuit."),
-    dict(stock=2, genero="hombre", marca="Fragrance World", nombre="Liquid Brun", tam="100ml EDP (by French Avenue)", precio=60, apodo="Cuero y especias",
-         notas="Amaderado oriental profundo, inspirado en las fragancias árabes clásicas de cuero y especias."),
-    dict(stock=2, genero="unisex", marca="Fragrance World", nombre="Aether", tam="3.4oz EDP Unisex", precio=60, apodo="El unisex versátil",
-         notas="Fresco-amaderado unisex, versátil para uso diario."),
-    dict(stock=2, genero="hombre", marca="Lattafa", nombre="Pride King of Arabia", tam="3.4oz EDP Hombre", precio=45, apodo="Dulce y real",
-         notas="Oriental dulce: azafrán y miel de salida, oud y ámbar de fondo."),
-    dict(stock=2, genero="unisex", marca="Lattafa", nombre="Asad Elixir", tam="3.4oz EDP Unisex", precio=50, apodo="El Asad más intenso",
-         notas="Versión concentrada del clásico Asad — más intensa y de mayor duración."),
-    dict(stock=2, genero="mujer", marca="Lattafa", nombre="Badee Al Oud Noble Blush", tam="Set (100ml EDP + 200ml spray corporal)", precio=45, apodo="Floral con oud",
-         notas="Floral afrutado con un fondo de oud, en formato perfume + spray corporal."),
-    dict(stock=2, genero="unisex", marca="Lattafa", nombre="Yara Moi", tam="3.4oz EDP Unisex", precio=40, apodo="Yara, para todos",
-         notas="Floral dulce: vainilla y frutas blancas — la versión unisex de Yara."),
-    dict(stock=1, genero="unisex", marca="Lattafa", nombre="Khamrah Qahwa", tam="3.4oz EDP Unisex", precio=50, apodo="Notas de café",
-         notas="Gourmand especiado: notas de café y canela sobre un fondo ambarado."),
-    dict(stock=1, genero="mujer", marca="Lattafa", nombre="Badee Al Oud Noble Blush", tam="3.4oz EDP Mujer", precio=40, apodo="El floral con fondo de oud",
-         notas="Floral afrutado con fondo de oud — la versión femenina de la línea."),
-    dict(stock=4, genero="hombre", marca="Lattafa", nombre="Asad", tam="3.4oz EDP Hombre", precio=40, apodo="El más pedido de Lattafa",
-         notas="Amaderado especiado clásico — el Lattafa para hombre que más se repite en los pedidos."),
-    dict(stock=2, genero="mujer", marca="Lattafa", nombre="Yara", tam="Set (100ml EDP + 200ml spray corporal)", precio=45, apodo="El floral best-seller",
-         notas="El floral más vendido de Lattafa, en formato perfume + spray corporal."),
-    dict(stock=2, genero="unisex", marca="Maison Alhambra", nombre="Philos Centro", tam="3.4oz EDP Unisex", precio=20, apodo="El ligero de diario",
-         notas="Fresco cítrico-amaderado, ligero y versátil para uso diario."),
-    dict(stock=2, genero="mujer", marca="Rasasi", nombre="Shuhrah", tam="3.0oz EDP Mujer", precio=25, apodo="Suave y floral",
-         notas="Floral afrutado suave, ideal para el día."),
-    dict(stock=2, genero="hombre", marca="Rasasi", nombre="Shuhrah", tam="3.0oz EDP Hombre", precio=30, apodo="Fresco y amaderado",
-         notas="Amaderado fresco — la versión masculina de Shuhrah."),
-    dict(stock=2, genero="hombre", marca="Rasasi", nombre="Hawas", tam="3.4oz EDP Hombre", precio=55, apodo="El favorito clásico",
-         notas="Amaderado-acuático: manzana y bergamota de salida, ámbar y almizcle de fondo."),
-    dict(stock=3, genero="mujer", marca="Rasasi", nombre="Hawas Diva", tam="3.4oz EDP Mujer", precio=60, apodo="Su versión femenina",
-         notas="Floral oriental intenso — la versión femenina de Hawas, con más dulzura."),
-]
-
-
-# --- Familia olfativa (para "Compra por familia" y el filtro del catálogo), por Nº ---
 FAMILIAS = {
     "amaderado": ("Amaderados", "Cedro, abedul, especias secas"),
     "oriental": ("Orientales y oud", "Oud, ámbar, azafrán"),
@@ -113,53 +50,16 @@ FAMILIAS = {
     "fresco": ("Frescos y cítricos", "Mandarina, notas marinas"),
     "gourmand": ("Dulces y gourmand", "Vainilla, café, caramelo"),
 }
-FAMILIA_POR_NUM = {
-    1: "oriental", 2: "floral", 3: "amaderado", 4: "floral", 5: "fresco", 6: "fresco", 7: "oriental",
-    8: "floral", 9: "fresco", 10: "amaderado", 11: "gourmand", 12: "amaderado", 13: "amaderado",
-    14: "oriental", 15: "fresco", 16: "oriental", 17: "amaderado", 18: "floral", 19: "gourmand",
-    20: "gourmand", 21: "floral", 22: "amaderado", 23: "floral", 24: "fresco", 25: "floral",
-    26: "amaderado", 27: "fresco", 28: "floral",
-}
 
-# --- Foto oficial de la marca (imagen referencial), por Nº ---
-# Elegida por Willy el 07/12/2026 hasta tener fotos propias. Salen de las tiendas oficiales
-# de cada casa (lattafa-usa.com, armaf.com, afnan.com, rasasistore.com) y se cargan desde su
-# CDN; si una deja de cargar, la página vuelve sola al marcador de marca.
-# Sin entrada = la marca no publica esa referencia (o no coincide la presentación): marcador.
-_LAT = "https://cdn.shopify.com/s/files/1/0754/4936/8799/files/"
-_ARM = "https://cdn.shopify.com/s/files/1/0875/1513/6299/files/"
-_AFN = "https://cdn.shopify.com/s/files/1/0655/0473/9421/files/"
-_RAS = "https://cdn.shopify.com/s/files/1/0670/2940/1841/files/"
-IMG_MARCA = {
-    1: _AFN + "9PM-Product-01_ac1d61da-68bc-4cf8-8086-8cdc3accfbdf.jpg?v=1727709082",
-    2: _AFN + "9AM-01_1.jpg?v=1727708698",
-    3: _ARM + "CDN12.png?v=1781552801",
-    4: _ARM + "CDN1.png?v=1774468835",
-    5: _ARM + "odysseymandarinsky-bottle.jpg?v=1739111516",
-    6: _ARM + "35721_6.png?v=1767893940",
-    7: _ARM + "64.png?v=1758576052",
-    8: _ARM + "LCDNExtrait.webp?v=1762471848",
-    9: _ARM + "Untitleddesign_74.png?v=1749140075",
-    10: _ARM + "CLUBDENUITINTENSEMANGIFTSET_4b719408-1ee0-4c57-b729-bc738d1aeb9b.png?v=1770765386",
-    11: _ARM + "ODYSSEYCANDEE4PCSGIFTSET1.png?v=1770938707",
-    16: _LAT + "1_f99cafbc-8099-4624-a156-2441c35fe142.png?v=1749465596",
-    17: _LAT + "ASADELIXIRBOTTLE.png?v=1760805808",
-    18: _LAT + "Badee-Al-Oud-Noble-Blush-1_efc7268e-6d5c-413d-ae1e-ef7c9873bb6e.png?v=1747415567",
-    19: _LAT + "Yara-Moi-1_81ec2a74-066f-45ef-b35a-465dfda22eac.png?v=1747422182",
-    20: _LAT + "Khamrah-Qahwa-1_a2c9fdc2-8264-4da1-83e2-e5e065cecd53.png?v=1747416095",
-    21: _LAT + "Badee-Al-Oud-Noble-Blush-1_efc7268e-6d5c-413d-ae1e-ef7c9873bb6e.png?v=1747415567",
-    22: _LAT + "Asad-1_ceed76c7-7a80-46b3-b372-68cc309137f4.png?v=1747421311",
-    23: _LAT + "1_41c223e4-f73e-41b5-8959-2f7e87f54a85.png?v=1747576544",
-    25: _RAS + "Shurah_PourFemme_1.jpg?v=1708591016",
-    26: _RAS + "Shurah_PourHomme_1.jpg?v=1708591053",
-    27: _RAS + "Angle_1_d40af1a6-4235-4566-977e-e7acae8a51f5.png?v=1793179254",
-}
+# --- Fotos ---
+# 1) Foto real propia: assets/productos/<id>.jpg (o .webp/.png). Tiene prioridad.
+# 2) Foto oficial de la marca (img_marca), elegida por Willy el 07/12/2026 hasta tener
+#    fotos propias; siempre marcada "Imagen referencial". Se carga del CDN de la tienda
+#    oficial de cada casa y, si deja de cargar, la página vuelve sola al marcador.
+# 3) Marcador de marca (botella dorada). Nunca una foto genérica.
+FOTOS_DIR = Path(__file__).resolve().parent.parent / "assets" / "productos"
+FOTO_EXTS = (".webp", ".jpg", ".jpeg", ".png")
 IMG_ANCHO = 600  # el CDN de Shopify entrega la foto ya reducida a este ancho
-
-# Favoritos de la casa (portada y "más buscados"), por Nº. Las tres primeras ya eran las
-# que más se preguntan por WhatsApp según la landing original.
-FAVORITOS = [22, 23, 3, 27, 20, 5, 1, 7, 17, 16]
-SETS = [n for n in range(1, 29)]  # se filtra abajo por "Set" en la presentación
 
 
 def slugify(s):
@@ -169,17 +69,21 @@ def slugify(s):
     return s
 
 
+_ids = set()
 for i, p in enumerate(PRODUCTOS, start=1):
+    assert re.fullmatch(r"[a-z0-9-]+", p["id"]) and p["id"] not in _ids, f"id inválido o repetido: {p['id']}"
+    _ids.add(p["id"])
+    assert p["genero"] in GENEROS and p["familia"] in FAMILIAS, p
     p["num"] = i
-    p["slug"] = slugify(f"{p['marca']}-{p['nombre']}-{i}")
+    p["slug"] = p["id"]
     p["marca_slug"] = slugify(p["marca"])
-    assert p["genero"] in GENEROS, p
-    p["familia"] = FAMILIA_POR_NUM[i]
-    p["foto"] = next((f"assets/productos/{p['slug']}{ext}" for ext in FOTO_EXTS
-                      if (FOTOS_DIR / f"{p['slug']}{ext}").exists()), None)
-    p["img_marca"] = f"{IMG_MARCA[i]}&width={IMG_ANCHO}" if i in IMG_MARCA else None
-    p["es_set"] = "set" in p["tam"].lower()
+    p["foto"] = next((f"assets/productos/{p['id']}{ext}" for ext in FOTO_EXTS
+                      if (FOTOS_DIR / f"{p['id']}{ext}").exists()), None)
+    p["img_marca"] = f"{p['img_marca']}&width={IMG_ANCHO}" if p.get("img_marca") else None
+    p["es_set"] = "set" in (p["tam"] + " " + p["nombre"]).lower()
 
+FAVORITOS = [p["num"] for p in sorted((p for p in PRODUCTOS if p.get("favorito")), key=lambda p: p["favorito"])]
+POR_ID = {p["id"]: p for p in PRODUCTOS}
 POR_NUM = {p["num"]: p for p in PRODUCTOS}
 MARCAS = sorted({p["marca"] for p in PRODUCTOS})
 
@@ -215,7 +119,7 @@ def etiqueta_stock_html(p):
 
 
 def precio_html(p):
-    return f'<div class="precio"><sup>$</sup>{p["precio"]}</div>'
+    return f'<div class="precio" data-precio="{p["precio"]}"><sup>$</sup>{p["precio"]}</div>'
 
 
 ICONO_WSP = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
@@ -231,6 +135,10 @@ ICONOS_CONFIANZA = {
     "chat": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.1L4 20Z"/></svg>',
     "camara": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
 }
+ICONO_MAS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'
+ICONO_BOLSA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>'
+ICONO_CASA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>'
+ICONO_GRID = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg>'
 ICONO_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg>'
 
 
@@ -262,7 +170,10 @@ def tarjeta(p, base):
       <div class="pcard-entrega">Entrega en <b>Caracas</b> y <b>Punto Fijo</b></div>
     </div>
   </a>
-  <a class="btn-pedir" href="{wsp_producto(p)}" target="_blank" rel="noopener">{ICONO_WSP}Pedir<span class="lg">&nbsp;por WhatsApp</span></a>
+  <div class="pcard-acciones">
+    <a class="btn-pedir" href="{wsp_producto(p)}" target="_blank" rel="noopener">{ICONO_WSP}Pedir<span class="lg">&nbsp;por WhatsApp</span></a>
+    <button type="button" class="btn-agregar" data-agregar="{p['id']}" aria-label="Agregar {esc(p['marca'] + ' ' + p['nombre'])} al pedido" title="Agregar al pedido">{ICONO_MAS}</button>
+  </div>
 </article>"""
 
 
@@ -324,7 +235,7 @@ def header_html(base, wsp_href):
     return f"""<header class="top">
   <div class="top-fila">
     <a class="brand" href="{base}index.html" aria-label="Bakhoor, inicio">
-      <img src="{base}apple-touch-icon.png" alt="" width="38" height="38">
+      <img src="{base}assets/img/logo-76.png" alt="" width="38" height="38">
       <span class="marca"><b>BAKHOOR</b><small>Perfumería árabe</small></span>
     </a>
     <div class="entrega-a">{ICONO_PIN}<span>Entregamos en<b>Caracas y Punto Fijo</b></span></div>
@@ -347,7 +258,7 @@ def footer_html(base, wsp_href):
 <footer>
   <div class="wrap cols">
     <div>
-      <a class="brand" href="{base}index.html"><img src="{base}apple-touch-icon.png" alt="" width="38" height="38"><span class="marca"><b>BAKHOOR</b><small>Perfumería árabe</small></span></a>
+      <a class="brand" href="{base}index.html"><img src="{base}assets/img/logo-76.png" alt="" width="38" height="38"><span class="marca"><b>BAKHOOR</b><small>Perfumería árabe</small></span></a>
       <p>Fragancias árabes originales, compradas directo al mayorista. Entregas en Caracas y Punto Fijo.</p>
       <a class="btn-wsp" href="{WSP_GENERAL}" target="_blank" rel="noopener">{ICONO_WSP}Escríbenos por WhatsApp</a>
     </div>
@@ -368,7 +279,25 @@ def footer_html(base, wsp_href):
   </div>
   <div class="legal">© Bakhoor — Perfumería árabe · Caracas y Punto Fijo. Las imágenes marcadas como “referencial” son fotos oficiales de cada marca; pide la foto real de tu pieza por WhatsApp. Marcas y nombres de producto pertenecen a sus dueños.</div>
 </footer>
-<a class="wsp-flotante" href="{wsp_href}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">{ICONO_WSP}</a>"""
+<nav class="barra-inferior" aria-label="Accesos rápidos">
+  <a href="{base}index.html">{ICONO_CASA}<span>Inicio</span></a>
+  <a href="{base}catalogo.html">{ICONO_GRID}<span>Catálogo</span></a>
+  <button type="button" class="abrir-pedido">{ICONO_BOLSA}<span>Pedido</span><b class="pedido-n" hidden>0</b></button>
+  <a class="wsp" href="{wsp_href}" target="_blank" rel="noopener">{ICONO_WSP}<span>WhatsApp</span></a>
+</nav>
+<button type="button" class="pedido-flotante abrir-pedido" hidden>{ICONO_BOLSA}<span>Tu pedido</span><b class="pedido-n">0</b><span class="pedido-total"></span></button>
+<div class="pedido-panel" id="pedido" role="dialog" aria-modal="true" aria-labelledby="pedido-titulo" hidden>
+  <div class="pedido-caja">
+    <div class="pedido-cab"><h2 id="pedido-titulo">Tu pedido</h2><button type="button" class="cerrar-pedido" aria-label="Cerrar">✕</button></div>
+    <ul class="pedido-lista"></ul>
+    <p class="pedido-vacio">Aún no agregas perfumes. Toca <b>+</b> en cualquier perfume para sumarlo y pídelos todos en un solo mensaje.</p>
+    <div class="pedido-pie">
+      <div class="pedido-suma">Total <b class="pedido-total"></b></div>
+      <a class="btn-wsp pedido-enviar" href="{wsp_href}" target="_blank" rel="noopener">{ICONO_WSP}Enviar pedido por WhatsApp</a>
+      <button type="button" class="pedido-vaciar">Vaciar pedido</button>
+    </div>
+  </div>
+</div>"""
 
 
 PAGE_TMPL = """<!doctype html>
@@ -404,7 +333,7 @@ def pagina(base, title, description, canonical, og_type, extra_head, wsp_href, b
 # ---------- Datos para el buscador ----------
 # Las fotos reales propias van con ruta relativa; bakhoor.js les antepone la base de cada página.
 import json
-datos = [dict(slug=p["slug"], marca=p["marca"], marcaSlug=p["marca_slug"], nombre=p["nombre"], precio=p["precio"],
+datos = [dict(slug=p["slug"], tam=p["tam"], marca=p["marca"], marcaSlug=p["marca_slug"], nombre=p["nombre"], precio=p["precio"],
               genero=p["genero"], familia=p["familia"], stock=p["stock"],
               img=p["foto"] or p["img_marca"],
               buscar=" ".join([p["marca"], p["nombre"], p["tam"], p["apodo"], p["notas"], GENEROS[p["genero"]],
@@ -424,18 +353,18 @@ def mini_cuadro(productos, base, textos):
 
 
 def primeros(cond, n, preferir=()):
-    lista = [POR_NUM[i] for i in preferir if cond(POR_NUM[i])]
+    lista = [POR_ID[i] for i in preferir if cond(POR_ID[i])]
     lista += [p for p in PRODUCTOS if cond(p) and p not in lista]
     con_img = [p for p in lista if p["img_marca"] or p["foto"]]
     return (con_img + [p for p in lista if p not in con_img])[:n]
 
 
-ellos = primeros(lambda p: p["genero"] == "hombre", 4, (22, 3, 27, 1))
-ellas = primeros(lambda p: p["genero"] == "mujer", 4, (23, 2, 21, 4))
-sets = primeros(lambda p: p["es_set"], 4, (23, 10, 11, 18))
+ellos = primeros(lambda p: p["genero"] == "hombre", 4, ("lattafa-asad", "armaf-club-de-nuit-intense-man", "rasasi-hawas", "afnan-9pm"))
+ellas = primeros(lambda p: p["genero"] == "mujer", 4, ("lattafa-yara-set", "afnan-9am", "lattafa-badee-al-oud-noble-blush", "armaf-club-de-nuit-woman"))
+sets = primeros(lambda p: p["es_set"], 4, ("lattafa-yara-set", "armaf-club-de-nuit-intense-set-viaje", "armaf-odyssey-candee-set", "lattafa-badee-al-oud-noble-blush-set"))
 favoritos = [POR_NUM[n] for n in FAVORITOS]
 hasta45 = sorted([p for p in PRODUCTOS if p["precio"] <= 45], key=lambda p: (p["img_marca"] is None and not p["foto"], p["precio"]))
-vitrina = [POR_NUM[22], POR_NUM[23], POR_NUM[27]]
+vitrina = [POR_ID["lattafa-asad"], POR_ID["lattafa-yara-set"], POR_ID["rasasi-hawas"]]
 
 vitrina_html = "".join(
     f'<a href="producto/{p["slug"]}.html" aria-label="{esc(p["marca"] + " " + p["nombre"])}">'
@@ -468,6 +397,10 @@ FAQ = [
      "Sí, trabajamos en las dos ciudades. Coordinamos contigo el día, la hora y el punto de entrega por WhatsApp."),
     ("¿Cómo hago el pedido?",
      "Toca “Pedir por WhatsApp” en el perfume que te guste. Te llega el mensaje listo con el nombre y el precio; confirmamos disponibilidad y te explicamos las formas de pago."),
+    ("¿Cuánto cuesta la entrega y cuánto tarda?",
+     "Depende de la zona de Caracas o de Punto Fijo donde estés. Al escribirnos te decimos el costo y el día de entrega antes de que confirmes; no hay cargos sorpresa."),
+    ("¿Puedo pedir varios perfumes juntos?",
+     "Sí. Toca el botón + en cada perfume para sumarlo a tu pedido y envíalo completo en un solo mensaje de WhatsApp, con la lista y el total."),
     ("¿Cuánto dura un perfume árabe?",
      "Depende de la concentración y de tu piel. Los EDP y extrait de casas como Lattafa, Armaf o Rasasi suelen durar una jornada completa; pregúntanos y te orientamos según el uso que le darás."),
     ("¿Me pueden recomendar uno?",
@@ -685,6 +618,11 @@ for p in PRODUCTOS:
     body = f"""<div class="wrap">
   <div class="migas"><a href="../index.html">Inicio</a> › <a href="../catalogo.html">Catálogo</a> › <a href="../catalogo.html?marca={p['marca_slug']}">{p['marca']}</a> › {p['nombre']}</div>
   <div class="ficha">
+    <div class="ficha-cab-movil" aria-hidden="true">
+      <div class="marca-link">{p['marca']}</div>
+      <div class="titulo">{p['nombre']}</div>
+      <div class="tam">{esc(tam_con_genero(p))}</div>
+    </div>
     <div class="ficha-foto">
       <div class="marco {clase}">{img}</div>
       {f'<p class="pie-foto">{pie}</p>' if pie else ''}
@@ -705,7 +643,6 @@ for p in PRODUCTOS:
         <tr><th>Para</th><td>{GENEROS[p['genero']]}</td></tr>
         <tr><th>Familia olfativa</th><td><a href="../catalogo.html?familia={p['familia']}">{fam_n}</a> ({fam_d.lower()})</td></tr>
         <tr><th>Presentación</th><td>{esc(p['tam'])}</td></tr>
-        <tr><th>Referencia</th><td>Nº {p['num']:02d}</td></tr>
       </table>
     </div>
     <aside class="buybox" aria-label="Pedir">
@@ -713,6 +650,7 @@ for p in PRODUCTOS:
       {disp}
       <div class="entrega">Entrega en <b>Caracas</b> y <b>Punto Fijo</b>. Coordinamos día y lugar por WhatsApp.</div>
       <a class="btn-wsp" href="{wsp}" target="_blank" rel="noopener">{ICONO_WSP}Pedir por WhatsApp</a>
+      <button type="button" class="btn-cat" data-agregar="{p['id']}">{ICONO_MAS} Agregar al pedido</button>
       <a class="btn-cat" href="../catalogo.html">Seguir viendo el catálogo</a>
       <p class="pagos"><b>Formas de pago:</b> {lista_pagos()}.</p>
       <p class="tasa-bcv-nota"></p>
@@ -730,27 +668,52 @@ for p in PRODUCTOS:
 </div>"""
 
     imagen_ld = f'{SITE}/{p["foto"]}' if p["foto"] else p["img_marca"]
-    product_ld = f"""<script type="application/ld+json">
-{{
-  "@context": "https://schema.org",
-  "@type": "Product",
-  "name": "{p['marca']} {p['nombre']} — {p['tam']}",
-  "brand": {{ "@type": "Brand", "name": "{p['marca']}" }},
-  "description": "{p['notas']}",{(chr(10) + '  "image": "' + imagen_ld + '",') if imagen_ld else ''}
-  "offers": {{
-    "@type": "Offer",
-    "url": "{SITE}/producto/{p['slug']}.html",
-    "price": "{p['precio']}",
-    "priceCurrency": "USD",
-    "availability": "https://schema.org/{'InStock' if p['stock'] > 0 else 'OutOfStock'}",
-    "areaServed": ["Caracas", "Punto Fijo"]
-  }}
-}}
-</script>"""
+    ld = {
+        "@context": "https://schema.org", "@type": "Product",
+        "name": f"{p['marca']} {p['nombre']} — {p['tam']}",
+        "brand": {"@type": "Brand", "name": p["marca"]},
+        "description": p["notas"],
+        "offers": {"@type": "Offer", "url": f"{SITE}/producto/{p['slug']}.html", "price": str(p["precio"]),
+                   "priceCurrency": "USD",
+                   "availability": "https://schema.org/" + ("InStock" if p["stock"] > 0 else "OutOfStock"),
+                   "areaServed": ["Caracas", "Punto Fijo"]},
+    }
+    if imagen_ld:
+        ld["image"] = imagen_ld
+    product_ld = ('<script type="application/ld+json">\n'
+                  + json.dumps(ld, ensure_ascii=False, indent=1).replace("</", "<\\/") + "\n</script>")
 
     (PROD_DIR / f"{p['slug']}.html").write_text(pagina(
         "../", f"{p['marca']} {p['nombre']} — Bakhoor Perfumería Árabe",
         f"{p['marca']} {p['nombre']} ({p['tam']}): {p['notas']} ${p['precio']} en Bakhoor, entregas en Caracas y Punto Fijo.",
         f"{SITE}/producto/{p['slug']}.html", "product", product_ld, wsp, body), encoding="utf-8")
+
+# ---------- Sitemap ----------
+urls = [(f"{SITE}/", "1.0"), (f"{SITE}/catalogo.html", "0.8")] + [(f"{SITE}/producto/{p['slug']}.html", "0.7") for p in PRODUCTOS]
+(OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "".join(f"  <url><loc>{u}</loc><changefreq>weekly</changefreq><priority>{pr}</priority></url>\n" for u, pr in urls)
+    + "</urlset>\n", encoding="utf-8")
+
+# ---------- vercel.json: redirecciones de direcciones viejas + cabeceras ----------
+VERCEL = OUT / "vercel.json"
+conf = json.loads(VERCEL.read_text(encoding="utf-8")) if VERCEL.exists() else {}
+conf["redirects"] = [{"source": f"/producto/{p['antiguo']}.html", "destination": f"/producto/{p['id']}.html", "permanent": True}
+                     for p in PRODUCTOS if p.get("antiguo") and p["antiguo"] != p["id"]]
+conf.setdefault("headers", [
+    {"source": "/(.*)", "headers": [
+        {"key": "X-Content-Type-Options", "value": "nosniff"},
+        {"key": "Referrer-Policy", "value": "strict-origin-when-cross-origin"},
+        {"key": "X-Frame-Options", "value": "SAMEORIGIN"},
+        {"key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()"}]},
+    {"source": "/assets/img/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=2592000, immutable"}]},
+    {"source": "/assets/(bakhoor\\.css|bakhoor\\.js|productos\\.js)", "headers": [{"key": "Cache-Control", "value": "public, max-age=86400"}]},
+])
+VERCEL.write_text(json.dumps(conf, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+# Fichas que ya no corresponden a ningún producto (direcciones viejas): se borran; vercel.json las redirige.
+validos = {f"{p['slug']}.html" for p in PRODUCTOS}
+for viejo in PROD_DIR.glob("*.html"):
+    if viejo.name not in validos:
+        viejo.unlink()
 
 print(f"OK: index.html, catalogo.html, {len(PRODUCTOS)} fichas y assets/productos.js (versión {VER})")

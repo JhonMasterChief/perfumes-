@@ -22,7 +22,9 @@
     if (!t || !t.tasa) return;
     document.querySelectorAll(".precio").forEach(function (el) {
       if (el.querySelector(".precio-bs")) return;
-      var m = el.textContent.match(/\$\s*(\d+(?:\.\d+)?)/);
+      // El precio viene en data-precio (lo pone el generador); el texto "$45" queda como respaldo.
+      var v = el.getAttribute("data-precio");
+      var m = v ? [null, v] : el.textContent.match(/\$\s*(\d+(?:\.\d+)?)/);
       if (!m) return;
       var s = document.createElement("span");
       s.className = "precio-bs";

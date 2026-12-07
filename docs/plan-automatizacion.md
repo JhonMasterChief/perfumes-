@@ -3,11 +3,11 @@
 Este documento es el contexto que debe leer cualquier automatización de Claude Code (la que el usuario ya configuró) antes de tocar la landing page o generar contenido nuevo de Bakhoor. Objetivo de la automatización: **mejorar la landing page y seguir generando contenido**, dentro del marco de marca ya definido — nunca "en el aire".
 
 ## Fuentes de verdad (leer siempre primero, en este orden)
-1. `entregables/bakhoor/branding/identidad_marca.md` — paleta, tipografía, tono, reglas de la marca.
-2. `entregables/bakhoor/catalogo/estrategia_precios.md` — catálogo de 28 referencias con precio vigente.
-3. `entregables/bakhoor/plan-contenido/guia_contenido.md` — pilares de contenido y calendario.
-4. `entregables/bakhoor/landing-page/index.html` + `seo_y_arquitectura.md` — estado actual de la landing.
-5. `CLAUDE.md` (raíz del proyecto) — reglas generales del portafolio (El Códice / AutoVzla / Bakhoor).
+1. `docs/branding/identidad_marca.md` y `design-system.json` — paleta, tipografía, tono, reglas de la marca.
+2. `data/productos.json` — catálogo (precio, stock, género, familia, foto oficial) con un `id` fijo por producto. Origen de precios: `docs/catalogo/estrategia_precios.md`.
+3. `docs/plan-contenido/guia_contenido.md` — pilares de contenido y calendario.
+4. `scripts/build_productos.py` — genera `index.html`, `catalogo.html`, `producto/<id>.html`, `sitemap.xml`, `assets/productos.js` y las redirecciones de `vercel.json`. No editar esas salidas a mano: cambiar los datos y volver a correr el script.
+5. `docs/seo_y_arquitectura.md` — notas de SEO.
 
 ## Guardrails — no negociables
 - **Nunca** subir a un repo (público o privado) documentos con datos personales/financieros reales (facturas, números de teléfono personales, direcciones) — hoy no hay ninguno en esta carpeta, pero si en algún momento se guarda uno acá, debe ir al `.gitignore`.

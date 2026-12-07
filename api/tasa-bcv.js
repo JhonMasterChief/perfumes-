@@ -5,7 +5,8 @@ const FUENTE = "https://ve.dolarapi.com/v1/dolares/oficial";
 
 module.exports = async (req, res) => {
   try {
-    const r = await fetch(FUENTE, { headers: { accept: "application/json" } });
+    // Si la fuente no responde en 4 s se corta, para no dejar la página esperando.
+    const r = await fetch(FUENTE, { headers: { accept: "application/json" }, signal: AbortSignal.timeout(4000) });
     if (!r.ok) throw new Error("HTTP " + r.status);
     let data = await r.json();
     if (Array.isArray(data)) data = data.find((d) => d.fuente === "oficial") || data[0];

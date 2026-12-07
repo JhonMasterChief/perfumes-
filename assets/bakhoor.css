@@ -396,3 +396,110 @@ footer .brand { margin-bottom: 12px; }
 .buybox .pagos { font-size: 13px; color: var(--bkh-texto-suave); margin: 14px 0 0; }
 .buybox .pagos b { color: var(--bkh-negro); }
 .buybox .tasa-bcv-nota, .cat-titulo .tasa-bcv-nota { margin-top: 6px; }
+
+/* ---------- Foco visible (teclado) ---------- */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--bkh-oro); outline-offset: 2px; border-radius: 4px;
+}
+.buscador input:focus-visible { outline: none; }
+
+/* ---------- Acciones de la tarjeta: pedir + agregar ---------- */
+.pcard-acciones { display: flex; gap: 8px; align-items: center; margin: 10px 14px 14px; }
+.pcard-acciones .btn-pedir { margin: 0; flex: 1; min-height: 42px; }
+.btn-agregar { flex: none; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--bkh-oro); background: var(--bkh-crema); color: var(--bkh-negro); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.btn-agregar svg { width: 20px; height: 20px; }
+.btn-agregar:hover { background: var(--fondo-alt); }
+.btn-agregar.en-pedido { background: var(--bkh-negro); color: var(--bkh-oro-claro); border-color: var(--bkh-negro); }
+.buybox button.btn-cat { width: 100%; font: inherit; font-weight: 600; font-size: 14px; background: var(--bkh-crema); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; color: var(--bkh-negro); }
+.buybox button.btn-cat svg { width: 16px; height: 16px; }
+.buybox button.btn-cat.en-pedido { border-color: var(--bkh-negro); }
+
+/* ---------- Pedido: botón flotante (escritorio), panel y aviso ---------- */
+.pedido-flotante { position: fixed; right: 20px; bottom: 20px; z-index: 55; display: flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 999px; border: 1px solid var(--bkh-oro); background: var(--bkh-negro); color: var(--bkh-crema); font: inherit; font-weight: 600; cursor: pointer; box-shadow: 0 10px 30px rgba(11,11,13,.35); }
+.pedido-flotante svg { width: 20px; height: 20px; color: var(--bkh-oro-claro); }
+.pedido-flotante .pedido-n { background: var(--bkh-oro); color: var(--bkh-negro); border-radius: 999px; min-width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; padding: 0 6px; }
+.pedido-flotante[hidden] { display: none; }
+.pedido-panel { position: fixed; inset: 0; z-index: 80; background: rgba(11,11,13,.55); display: flex; justify-content: flex-end; }
+.pedido-panel[hidden] { display: none; }
+.pedido-caja { width: min(420px, 100%); height: 100%; background: var(--bkh-crema); display: flex; flex-direction: column; box-shadow: -10px 0 40px rgba(0,0,0,.3); }
+.pedido-cab { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; background: var(--bkh-negro); color: var(--bkh-oro-claro); }
+.pedido-cab h2 { font-size: 22px; }
+.cerrar-pedido { background: none; border: 0; color: var(--bkh-crema); font-size: 20px; width: 44px; height: 44px; cursor: pointer; }
+.pedido-lista { list-style: none; margin: 0; padding: 8px 20px; overflow-y: auto; flex: 1; }
+.pedido-lista li { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--linea); }
+.pedido-lista a { text-decoration: none; font-weight: 600; font-size: 14.5px; }
+.pedido-lista small { display: block; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--bkh-burdeos); font-weight: 700; }
+.pedido-lista .cant { display: flex; align-items: center; border: 1px solid var(--linea); border-radius: 999px; }
+.pedido-lista .cant button { width: 36px; height: 36px; border: 0; background: none; font-size: 18px; cursor: pointer; }
+.pedido-lista .cant span { min-width: 18px; text-align: center; font-weight: 600; }
+.pedido-vacio { padding: 20px; color: var(--bkh-texto-suave); display: none; }
+.pedido-panel.vacio .pedido-vacio { display: block; }
+.pedido-panel.vacio .pedido-pie { display: none; }
+.pedido-pie { padding: 16px 20px 22px; border-top: 1px solid var(--linea); background: var(--fondo-alt); }
+.pedido-suma { display: flex; justify-content: space-between; font-size: 16px; margin-bottom: 12px; }
+.pedido-suma b { font-size: 22px; }
+.pedido-pie .btn-wsp { width: 100%; padding: 14px; font-size: 15px; }
+.pedido-vaciar { display: block; margin: 10px auto 0; background: none; border: 0; color: var(--bkh-burdeos); text-decoration: underline; font: inherit; font-size: 13.5px; cursor: pointer; padding: 8px; }
+body.con-panel { overflow: hidden; }
+.aviso-pedido { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); z-index: 90; background: var(--bkh-negro); color: var(--bkh-crema); padding: 10px 12px 10px 16px; border-radius: 10px; font-size: 14px; display: flex; gap: 10px; align-items: center; box-shadow: var(--sombra); transition: opacity .4s; max-width: calc(100% - 28px); }
+.aviso-pedido button { background: var(--bkh-oro); border: 0; border-radius: 999px; padding: 8px 12px; font: inherit; font-weight: 700; font-size: 13px; cursor: pointer; white-space: nowrap; }
+.aviso-pedido.sale { opacity: 0; }
+
+/* ---------- Barra inferior (solo móvil): Inicio, Catálogo, Pedido, WhatsApp ---------- */
+.barra-inferior { display: none; }
+.ficha-cab-movil { display: none; }
+
+@media (max-width: 640px) {
+  /* Cabecera en una sola fila: logo + buscador. WhatsApp y Catálogo pasan a la barra inferior. */
+  .top-fila { flex-wrap: nowrap; gap: 10px; padding-top: 8px; padding-bottom: 8px; }
+  .brand .marca { display: none; }
+  .brand img { width: 40px; height: 40px; }
+  .buscador { order: 0; flex: 1; flex-basis: auto; height: 42px; }
+  .top .btn-wsp { display: none; }
+  .subnav a { padding: 11px 12px; }
+
+  .barra-inferior { display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    background: var(--bkh-negro); border-top: 1px solid rgba(201,162,75,.35); padding-bottom: env(safe-area-inset-bottom); }
+  .barra-inferior a, .barra-inferior button { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    min-height: 58px; color: var(--bkh-crema); text-decoration: none; font: inherit; font-size: 11.5px; font-weight: 600; background: none; border: 0; cursor: pointer; }
+  .barra-inferior svg { width: 22px; height: 22px; color: var(--bkh-oro-claro); }
+  .barra-inferior .wsp { background: var(--bkh-oro); color: var(--bkh-negro); }
+  .barra-inferior .wsp svg { color: var(--bkh-negro); }
+  .barra-inferior .pedido-n { position: absolute; top: 6px; left: calc(50% + 6px); background: var(--bkh-oro); color: var(--bkh-negro); border-radius: 999px; min-width: 18px; height: 18px; font-size: 11px; display: flex; align-items: center; justify-content: center; padding: 0 4px; }
+  .barra-inferior .pedido-n[hidden] { display: none; }
+  .pedido-flotante { display: none !important; }
+  .wsp-flotante { display: none !important; }
+  footer { padding-bottom: 70px; }
+  .aviso-pedido { bottom: 72px; }
+
+  /* Ficha en móvil: nombre arriba, foto más pequeña y la caja de compra enseguida */
+  .ficha { display: flex; flex-direction: column; gap: 14px; }
+  .ficha-cab-movil { display: block; order: 0; }
+  .ficha-cab-movil .marca-link { font-size: 12px; color: var(--bkh-burdeos); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  .ficha-cab-movil .titulo { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 600; line-height: 1.15; margin: 2px 0; }
+  .ficha-cab-movil .tam { font-size: 13.5px; color: var(--bkh-texto-suave); }
+  .ficha-foto { order: 1; max-width: 300px; }
+  .buybox { order: 2; box-shadow: none; }
+  .ficha-info { order: 3; }
+  .ficha-info .marca-link, .ficha-info h1, .ficha-info > .tam, .ficha-info > hr:first-of-type, .ficha-info > .precio { display: none; }
+
+  /* Áreas táctiles de al menos 44 px */
+  .migas a { display: inline-block; padding: 12px 4px; }
+  .filtros-lat label { min-height: 44px; }
+  .cat-barra select, .btn-filtros { min-height: 44px; }
+  .mcard .mas, .seccion-cab a { display: inline-block; padding: 10px 0; }
+  footer li a { display: inline-block; padding: 10px 0; }
+  .pcard-acciones { margin: 8px 10px 10px; gap: 6px; }
+  .btn-agregar { width: 40px; height: 40px; }
+}
+@media (max-width: 440px) { .cat-grid .btn-pedir .lg, .carrusel .btn-pedir .lg { display: none; } }
+.aviso-pedido { white-space: nowrap; }
+@media (max-width: 640px) {
+  .mosaico { align-items: start; }
+  .mcard { padding: 14px; }
+  .mcard h2 { font-size: 18px; margin-bottom: 8px; }
+  .mcard.oscura ul { display: none; }
+}
+/* En tarjetas el botón dice "Pedir" (con ícono de WhatsApp) para que quepa junto al "+" */
+.pcard .btn-pedir .lg { display: none; }
+.pcard-acciones .btn-pedir { min-width: 0; }
