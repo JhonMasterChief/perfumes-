@@ -32,6 +32,13 @@ GENEROS = {"hombre": "Hombre", "mujer": "Mujer", "unisex": "Unisex"}
 FOTOS_DIR = Path(__file__).resolve().parent.parent / "assets" / "productos"
 FOTO_EXTS = (".webp", ".jpg", ".jpeg", ".png")
 
+# Formas de pago que se muestran en la web (solo el nombre; los datos de cuenta se dan por WhatsApp).
+# Mantener igual a la lista de index.html (sección "Formas de pago").
+PAGOS = ["Pago Móvil", "Zelle", "Binance (USDT)", "Efectivo en dólares"]
+
+def lista_pagos():
+    return " · ".join(PAGOS)
+
 PRODUCTOS = [
     dict(stock=2, genero="hombre", marca="Afnan", nombre="9pm", tam="3.4oz EDP Hombre", precio=45, apodo="El nocturno intenso",
          notas="Oriental amaderado: canela y frutas rojas de salida, oud y vainilla de fondo."),
@@ -226,6 +233,7 @@ CATALOGO_CSS = """
 .cat-item h3 { font-size: 20px; margin-bottom: 4px; }
 .cat-item .tam { font-size: 12.5px; color: var(--bkh-texto-suave); margin-bottom: 14px; }
 .cat-item .precio { font-family: 'Playfair Display', serif; font-size: 20px; }
+.cat-header .tasa-bcv-nota { color: rgba(245,237,224,.6); margin-top: 14px; }
 .cat-item .fila-sup { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 22px; }
 .cat-item .thumb { display: block; width: 100%; aspect-ratio: 1/1; object-fit: cover; margin: 12px 0 4px; background: var(--bkh-negro); }
 .cat-item.agotado { opacity: .55; }
@@ -270,6 +278,8 @@ PRODUCTO_CSS = """
 .ficha-info .notas { font-size: 16px; color: var(--bkh-texto-suave); max-width: 480px; margin-bottom: 26px; }
 .ficha-info .precio { font-family: 'Playfair Display', serif; font-size: 34px; margin-bottom: 22px; }
 .ficha-info .btn-wsp { font-size: 15px; padding: 14px 30px; }
+.ficha-info .pagos { font-size: 14px; color: var(--bkh-texto-suave); margin: 18px 0 4px; max-width: 480px; }
+.ficha-info .pagos strong { color: var(--bkh-negro); font-weight: 600; }
 .relacionados { padding: 0 0 80px; }
 .relacionados h2 { font-size: 24px; margin-bottom: 26px; }
 .rel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -312,6 +322,7 @@ PAGE_TMPL = """<!doctype html>
 {header}
 {body}
 {footer}
+<script src="{base}assets/precio-bs.js" data-base="{base}" defer></script>
 </body>
 </html>
 """
@@ -391,6 +402,7 @@ catalogo_body = f"""<section class="cat-header">
     <div class="kicker">Catálogo completo</div>
     <h1>{len(PRODUCTOS)} fragancias, un pedido a la vez</h1>
     <p>Cada pieza en esta lista viene del mismo pedido mayorista real. Escríbenos por cualquiera para confirmar disponibilidad y foto real.</p>
+    <p class="tasa-bcv-nota"></p>
   </div>
 </section>
 <section class="wrap">
@@ -418,6 +430,7 @@ catalogo_html = PAGE_TMPL.format(
     canonical=f"{SITE}/catalogo.html",
     og_type="website", og_image=OG_IMAGE,
     extra_head="",
+    base="",
     head_comun=HEAD_COMUN.format(base=""),
     css_comun=CSS_COMUN, css_extra=CATALOGO_CSS,
     header=HEADER_HTML.format(base="", wsp=WHATSAPP, wsp_texto=wsp_link("Hola Bakhoor, quiero ver el catálogo completo")),
@@ -454,6 +467,8 @@ for p in PRODUCTOS:
       <p class="notas">{p['notas']}</p>
       <div class="precio">${p['precio']}</div>
       <a class="btn-wsp" href="https://wa.me/{WHATSAPP}?text={wsp_texto}" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+      <p class="pagos"><strong>Formas de pago:</strong> {lista_pagos()}.</p>
+      <p class="tasa-bcv-nota"></p>
     </div>
   </div>
 </div>
@@ -485,6 +500,7 @@ for p in PRODUCTOS:
         canonical=f"{SITE}/producto/{p['slug']}.html",
         og_type="product", og_image=OG_IMAGE,
         extra_head=product_ld,
+        base="../",
         head_comun=HEAD_COMUN.format(base="../"),
         css_comun=CSS_COMUN, css_extra=PRODUCTO_CSS,
         header=HEADER_HTML.format(base="../", wsp=WHATSAPP, wsp_texto=wsp_link(f"Hola Bakhoor, quiero el {p['marca']} {p['nombre']}")),

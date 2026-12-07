@@ -160,6 +160,14 @@
   .paso h3 { font-size: 19px; margin-bottom: 10px; color: var(--bkh-crema); }
   .paso p { font-size: 14.5px; color: rgba(245,237,224,.65); margin: 0; }
 
+  /* Formas de pago */
+  .pagos { margin-top: 60px; padding-top: 44px; border-top: 1px solid rgba(201,162,75,.25); text-align: center; }
+  .pagos h3 { font-size: 22px; color: var(--bkh-crema); margin-bottom: 22px; }
+  .pagos ul { list-style: none; padding: 0; margin: 0 auto 20px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .pagos li { border: 1px solid var(--bkh-oro); color: var(--bkh-oro-claro); padding: 9px 18px; font-size: 14px; font-weight: 600; letter-spacing: .02em; }
+  .pagos p { font-size: 14px; color: rgba(245,237,224,.65); max-width: 560px; margin: 0 auto; }
+  .pagos .tasa-bcv-nota { color: rgba(245,237,224,.5); margin-top: 8px; }
+
   /* Destacados — catálogo, no tarjetas de SaaS */
   .destacados { padding: 88px 0; }
   .destacados .cab { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 46px; flex-wrap: wrap; }
@@ -314,6 +322,18 @@
           <p>Coordinamos la entrega en Caracas o el envío a Punto Fijo.</p>
         </div>
       </div>
+      <div class="pagos" id="pagos">
+        <h3>Formas de pago</h3>
+        <!-- Mantener igual a PAGOS en scripts/build_productos.py -->
+        <ul>
+          <li>Pago Móvil</li>
+          <li>Zelle</li>
+          <li>Binance (USDT)</li>
+          <li>Efectivo en dólares</li>
+        </ul>
+        <p>Los precios están en dólares. Los datos para pagar te los damos por WhatsApp al confirmar tu pedido.</p>
+        <p class="tasa-bcv-nota"></p>
+      </div>
     </div>
   </section>
 
@@ -376,5 +396,6 @@
     </div>
   </footer>
 
+  <script src="assets/precio-bs.js" defer></script>
 </body>
 </html>
